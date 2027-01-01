@@ -1,0 +1,1384 @@
+j<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegence in Every Mile-Single Page Travel Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="eleg.css">
+  <style>
+   
+   
+  </style>
+</head>
+<body>
+
+  <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+    🌙
+  </button>
+
+  <div class="bg-animation"></div>
+  <div class="bg-overlay"></div>
+
+  <div id="successOverlay" class="success-overlay">
+      <div class="success-check-wrap">
+          <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+              <circle class="success-circle" cx="50" cy="50" r="45"></circle>
+              <polyline class="success-check" points="28,53 43,68 72,35"></polyline>
+          </svg>
+      </div>
+      <h2 id="successText" class="success-text">PAYMENT SUCCESSFUL</h2>
+  </div>
+
+  <div class="navbar">
+    <div class="nav-left">ELEGENCE Footprints</div>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('user-login-section', this)">Login</a>
+      <a href="#" onclick="showPage('destination-section', this)" class="active">Destination</a>
+      <a href="#" onclick="showPage('transport-section', this)">Transport</a>
+      <a href="#" onclick="showPage('hotels-section', this)">Hotels</a>
+      <a href="#" onclick="showPage('booking-section', this)">Booking</a>
+      <a href="#" onclick="showPage('payment-section', this)">Payment</a>
+      <a href="#" onclick="showPage('tourist-details-section', this)">Tourist Details</a>
+      <a href="#" onclick="showPage('about-section', this)">About</a>
+      <a href="#" onclick="showPage('admin-login-section', this)">Admin</a>
+
+      <div class="profile-wrapper">
+        <button type="button" class="profile-btn" id="profileToggle">
+          Profile ▼
+        </button>
+        <div class="profile-menu" id="profileMenu">
+          <div class="profile-name" id="profileName">Guest User</div>
+          <div class="profile-email" id="profileEmail">guest@example.com</div>
+          <button type="button" class="logout-btn" id="logoutBtn">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <section id="user-login-section">
+      <div class="lamp-room" id="lampRoomBg">
+        
+        <div class="lamp-container" onclick="toggleLamp()">
+          <div class="wire"></div>
+          <div class="bulb"></div>
+          <div class="switch-label">Click Lamp</div>
+        </div>
+
+        <div id="lampLoginForm">
+          <h2>Welcome Back</h2>
+          <div id="userLoginError" class="error-box"></div>
+          <form id="userLoginForm">
+            <input type="email" id="userEmail" placeholder="user@example.com" required />
+            <input type="password" id="userPassword" placeholder="Enter password" required />
+            <button type="submit">Login</button>
+          </form>
+          <p style="text-align: center; margin-top: 15px; font-size: 0.8rem; color: #888;">
+            <span style="font-weight: bold; color: #ccc;">Demo Credentials:</span> user@example.com / password
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="destination-section" class="active">
+      <div class="container">
+        <h2 class="text-2xl font-bold mb-4">Plan Your Journey</h2>
+        <div class="form-group">
+          <label for="destinationSelect">Select Destination</label>
+          <select id="destinationSelect">
+            <option value="">Choose a destination</option>
+            <option value="Goa, India">Goa, India</option>
+            <option value="Bali, Indonesia">Bali, Indonesia</option>
+            <option value="Paris, France">Paris, France</option>
+            <option value="London, UK">London, UK</option>
+            <option value="Rome, Italy">Rome, Italy</option>
+            <option value="Dubai, UAE">Dubai, UAE</option>
+            <option value="New York, USA">New York, USA</option>
+          </select>
+        </div>
+        <div class="date-group" style="display: flex; gap: 1rem;">
+          <div class="form-group" style="flex-grow: 1;">
+            <label for="fromDate">From Date</label>
+            <input type="date" id="fromDate" required>
+          </div>
+          <div class="form-group" style="flex-grow: 1;">
+            <label for="toDate">To Date</label>
+            <input type="date" id="toDate" required>
+          </div>
+        </div>
+        <button id="nextToTransport" class="btn-primary" disabled>Next: Choose Transport</button>
+
+        <h3 style="margin-top: 2rem;" class="text-xl font-bold">Popular Destinations</h3>
+        <div class="destination-grid">
+          </div>
+      </div>
+    </section>
+
+    <section id="transport-section">
+      <div class="container">
+        <h2 class="text-2xl font-bold mb-4">Choose Your Transport</h2>
+        <div class="form-group">
+          <label for="typeSelect">Select Transport Type</label>
+          <select id="typeSelect">
+            <option value="">Select Type</option>
+            <option value="Flight">Flight</option>
+            <option value="Train">Train</option>
+            <option value="Bus">Bus</option>
+          </select>
+        </div>
+        <div class="form-group" id="optionSelectWrapper" style="display: none;">
+          <label for="optionSelect">Select Option</label>
+          <select id="optionSelect"></select>
+        </div>
+        <div class="form-group" id="extraFields">
+          </div>
+        <div class="form-group">
+          <label for="classType">Select Class</label>
+          <select id="classType">
+            <option value="Economy">Economy</option>
+            <option value="Business">Business</option>
+            <option value="First Class">First Class</option>
+          </select>
+        </div>
+        <button id="nextBtn" class="btn-primary" disabled>Next: Select Hotel</button>
+      </div>
+    </section>
+
+    <section id="hotels-section">
+      <div class="container">
+        <h2 class="text-2xl font-bold mb-4">Select Your Hotel in <span id="selectedDestination" style="color: var(--neon-green);">...</span></h2>
+        <div class="hotel-grid" id="hotelGrid">
+          </div>
+        <button id="nextToBooking" class="btn-primary" disabled style="margin-top: 2rem;">Next: Traveler Details</button>
+      </div>
+    </section>
+
+    <section id="booking-section">
+      <div class="container">
+        <h2 class="text-2xl font-bold mb-4">Complete Your Booking</h2>
+
+        <div class="payment-info" style="background: rgba(137, 233, 0, 0.05); border: 1px solid #333; margin-bottom: 2rem; border-left: 5px solid var(--neon-green); padding: 1.5rem; border-radius: 12px;">
+            <h3 class="text-lg font-bold mb-2">Booking Summary</h3>
+            <p><strong>Destination:</strong> <span id="destinationValue"></span></p>
+            <p><strong>Dates:</strong> <span id="datesValue"></span></p>
+            <p><strong>Duration:</strong> <span id="nightsValue"></span> Nights</p>
+            <p><strong>Transport:</strong> <span id="transportValue"></span> (<span id="flightNameValue">N/A</span>)</p>
+            <p><strong>Transport Class:</strong> <span id="classTypeValue"></span></p>
+            <p><strong>Hotel:</strong> <span id="hotelNameValue"></span></p>
+            <p><strong>Transport Cost:</strong> <span id="transportCostValue">₹0</span> (per person)</p>
+            <p><strong>Hotel Cost:</strong> <span id="hotelCostValue">₹0</span> (total)</p>
+        </div>
+
+        <h3 class="text-lg font-bold mb-2">Traveler Information</h3>
+        <div class="form-group">
+          <label for="travelerName">Full Name</label>
+          <input type="text" id="travelerName" required />
+        </div>
+        <div class="form-group">
+          <label for="travelerEmail">Email</label>
+          <input type="email" id="travelerEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="travelerPhone">Phone Number</label>
+          <input type="tel" id="travelerPhone" required />
+        </div>
+        <div class="form-group">
+          <label for="numTravelers">Number of Travelers</label>
+          <input type="number" id="numTravelers" min="1" value="1" required />
+        </div>
+        <button id="nextToPayment" class="btn-primary">Proceed to Payment</button>
+      </div>
+    </section>
+
+    <section id="payment-section">
+      <div class="payment-container" id="paymentContainerCard">
+        <h2 class="text-3xl font-extrabold text-center mb-6" style="text-shadow: 0 0 10px rgba(137,233,0,0.3);">Secure Checkout</h2>
+        
+        <div class="payment-info">
+          <p class="mb-2"><strong>Total Travelers:</strong> <span id="numTravelersBox" class="font-bold text-lg" style="color: var(--neon-green);"></span></p>
+          <div style="display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 0.5rem;">
+            <span>Transport:</span><span id="transportCostBox" class="font-bold">₹0</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 1rem; border-bottom: 1px solid #444; padding-bottom: 1rem;">
+            <span>Hotel:</span><span id="hotelCostBox" class="font-bold">₹0</span>
+          </div>
+          <h3 style="font-size: 1.8rem; font-weight: 900; display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+            Total <span id="totalAmountBox" style="color: var(--neon-green);">₹0</span>
+          </h3>
+        </div>
+
+        <h3 class="text-xl font-bold mb-4">Select Payment Method</h3>
+        <div class="payment-method">
+            <label>
+                <input type="radio" name="paymentMethod" value="card" checked>
+                <span class="ml-2 text-lg">Credit / Debit Card</span>
+                <span class="pm-icon" style="margin-left:auto; font-size: 1.8rem; transition: transform 0.3s;">💳</span>
+            </label>
+            <label>
+                <input type="radio" name="paymentMethod" value="upi">
+                <span class="ml-2 text-lg">UPI / QR Code</span>
+                <span class="pm-icon" style="margin-left:auto; font-size: 1.8rem; transition: transform 0.3s;">📱</span>
+            </label>
+        </div>
+
+        <div id="cardSection" class="card-inputs" style="display: block;">
+            <h4 class="font-bold mb-3 text-lg" style="color: var(--neon-green);">Card Details</h4>
+            <div class="form-group">
+                <input type="text" id="cardNumber" placeholder="Card Number (XXXX XXXX XXXX XXXX)" />
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex: 1;">
+                    <input type="text" id="expiry" placeholder="MM/YY" />
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <input type="text" id="cvv" placeholder="CVV" />
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <input type="text" id="cardHolderName" placeholder="Card Holder Name" />
+            </div>
+        </div>
+
+        <div id="upiSection" style="display: none; background: #111; padding: 2rem; border-radius: 16px; border: 1px solid #333; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+            <h4 class="font-bold text-center mb-3 text-lg" style="color: var(--neon-green);">Scan & Pay</h4>
+            <div style="background: #111; padding: 15px; border-radius: 16px; width: max-content; margin: 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border: 2px dashed #444;">
+                <div id="qrCode">
+                    <div class="qr-scanner-line"></div>
+                </div>
+            </div>
+            <div id="qrAmountBox" style="text-align: center; margin-top: 15px; font-size: 1.2rem; font-weight: bold; color: var(--neon-green);"></div>
+            <div class="form-group" style="margin-top: 1.5rem;">
+                <label for="bank">Select Banking App (Optional)</label>
+                <select id="bank">
+                    <option value="">Choose App</option>
+                    <option>Google Pay</option>
+                    <option>PhonePe</option>
+                    <option>Paytm</option>
+                </select>
+            </div>
+            <button id="completeUpi" class="btn-payment">Confirm Payment</button>
+        </div>
+        
+        <button id="payNow" class="btn-payment">Pay Securely Now</button>
+      </div>
+    </section>
+
+    <section id="tourist-details-section">
+      <div class="ticket-wrapper" id="boardingPassCard">
+        
+        <div class="ticket-left">
+          <div class="ticket-header">
+            <h2>ELEGENCE BOARDING PASS</h2>
+            <div style="text-align: right;">
+                <span style="font-weight: 900; font-size: 1.1rem; color: white;">GLOBAL FOOTPRINTS</span>
+                <p style="font-size: 0.75rem; color: #888; font-weight: bold; letter-spacing: 1px;">ELITE CLASS</p>
+            </div>
+          </div>
+          
+          <div class="ticket-grid">
+            <div>
+                <span class="ticket-label">Passenger Name</span>
+                <span class="ticket-value" id="travelerNameValue">N/A</span>
+            </div>
+            <div>
+                <span class="ticket-label">Total Passengers</span>
+                <span class="ticket-value" id="numTravelersValue">N/A</span>
+            </div>
+            <div>
+                <span class="ticket-label">Destination</span>
+                <span class="ticket-value" style="color: var(--neon-green);" id="destinationValueTrip">N/A</span>
+            </div>
+            <div>
+                <span class="ticket-label">Transport Mode</span>
+                <span class="ticket-value" id="transportValueTrip">N/A</span>
+            </div>
+            <div>
+                <span class="ticket-label">Departure Date</span>
+                <span class="ticket-value" id="fromDateValue">N/A</span>
+            </div>
+            <div>
+                <span class="ticket-label">Return Date</span>
+                <span class="ticket-value" id="toDateValue">N/A</span>
+            </div>
+            <div style="grid-column: 1 / -1;">
+                <span class="ticket-label">Reserved Accommodation</span>
+                <span class="ticket-value" id="hotelNameValueTrip">N/A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-right">
+          <span class="ticket-label" style="text-align: center; margin-bottom: 5px;">Total Fare</span>
+          <h3 style="font-size: 2.5rem; font-weight: 900; color: var(--neon-green); margin-bottom: 25px; margin-top: 0; text-shadow: 0 0 15px rgba(137, 233, 0, 0.4);" id="totalCostValueTrip">₹0</h3>
+          
+          <svg width="140" height="70" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 20px; fill: white; opacity: 0.7;">
+            <rect x="0" y="0" width="4" height="70"/>
+            <rect x="8" y="0" width="2" height="70"/>
+            <rect x="14" y="0" width="6" height="70"/>
+            <rect x="24" y="0" width="2" height="70"/>
+            <rect x="30" y="0" width="8" height="70"/>
+            <rect x="42" y="0" width="4" height="70"/>
+            <rect x="50" y="0" width="2" height="70"/>
+            <rect x="56" y="0" width="6" height="70"/>
+            <rect x="66" y="0" width="2" height="70"/>
+            <rect x="72" y="0" width="4" height="70"/>
+            <rect x="80" y="0" width="8" height="70"/>
+            <rect x="92" y="0" width="2" height="70"/>
+            <rect x="98" y="0" width="4" height="70"/>
+            <rect x="106" y="0" width="2" height="70"/>
+            <rect x="112" y="0" width="8" height="70"/>
+            <rect x="124" y="0" width="4" height="70"/>
+            <rect x="132" y="0" width="8" height="70"/>
+          </svg>
+          
+          <span style="background: rgba(137, 233, 0, 0.1); border: 1px solid var(--neon-green); color: var(--neon-green); padding: 6px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">PAID IN FULL</span>
+          
+          <button class="btn-print" onclick="window.print()">
+            Print Ticket
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="about-section">
+      <div class="container max-w-4xl bg-white/90 backdrop-blur-md">
+        <header class="text-center mb-10">
+          <h1 class="text-3xl font-bold text-gray-800">About ELEGENCE Footprints</h1>
+          <p class="text-gray-600 mt-2">Your Trusted Partner in Global Travel</p>
+        </header>
+
+        <div class="grid md:grid-cols-2 gap-10">
+          <div>
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Our Vision</h2>
+            <p class="text-gray-700 leading-relaxed">
+              ELEGENCE Footprints was founded on the belief that travel should be accessible, seamless, and memorable.
+              We strive to empower travelers to explore the world with confidence by providing a one-stop platform for all their booking needs.
+            </p>
+            <p class="text-gray-700 leading-relaxed mt-4 italic">
+              "Travel is the only thing you buy that makes you richer. Let ELEGENCE Footprints
+              be your companion on this enriching journey."
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Our Services</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700">
+              <li>Comprehensive destination coverage across 40+ popular locations worldwide</li>
+              <li>Multiple transport options including flights, trains, buses, and car rentals</li>
+              <li>Handpicked hotels ranging from budget-friendly to luxury accommodations</li>
+              <li>Secure payment processing with UPI and card payment options</li>
+              <li>24/7 customer support for all your travel needs</li>
+              <li>Easy booking management and instant confirmation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-gray-200">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4 text-center">Contact Information</h2>
+          <div class="bg-gray-50 p-6 rounded-lg text-center shadow-inner">
+            <p class="text-gray-700 font-medium">
+              Email:
+              <a href="mailto:agoda@SKCET" style="color: var(--neon-green); text-decoration: underline;">agoda@SKCET</a>
+            </p>
+            <p class="text-gray-700 mt-1">Customer Support: Available 24/7</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-login-section">
+      <div class="login-container" style="background: var(--dark-base);">
+        <div class="login-header text-center mb-6">
+          <h1 class="text-2xl font-bold" style="color: white;">Admin Login</h1>
+          <p class="text-gray-500">ELEVEN Footprints Management Console</p>
+        </div>
+        <div id="error" class="error-box"></div>
+        <form id="adminLoginForm">
+          <div class="field-group">
+            <label for="adminId">Admin ID</label>
+            <input type="text" id="adminId" name="adminId" placeholder="Enter admin ID" required />
+          </div>
+
+          <div class="field-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required />
+          </div>
+
+          <button type="submit" class="btn-login">Login</button>
+        </form>
+        <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: #888;">
+          <span style="font-weight: bold; color: #ccc;">Demo Credentials:</span> admin123 / admin@123
+        </p>
+      </div>
+    </section>
+
+    <section id="admin-dashboard-section">
+      <div class="admin-container container">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold mb-1" style="color: white;">Admin Dashboard</h1>
+            <p class="text-sm opacity-80" style="color: #aaa;">Booking Management Console <span style="background: var(--neon-green); color: var(--dark-base);" class="px-2 py-1 rounded text-xs font-bold ml-2" id="liveStatus">LIVE • Auto Calculated</span></p>
+        </header>
+        
+        <div class="admin-info-card">
+            <div class="font-bold mb-2" style="color: var(--neon-green);">Admin Details (Project Demo)</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="admin-info-item">
+                    <span class="block opacity-70 text-xs">Admin Name</span>
+                    <span class="font-bold text-white" id="adminInfoName">Admin Vedha</span>
+                </div>
+                <div class="admin-info-item">
+                    <span class="block opacity-70 text-xs">Role</span>
+                    <span class="font-bold text-white">Super Admin</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Travelers</div>
+                <div class="stat-value" id="totalTravelers">0</div>
+                <div class="stat-sub">Across all completed trips</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Revenue</div>
+                <div class="stat-value" id="totalRevenue">₹0</div>
+                <div class="stat-sub">Cumulative earnings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Profit (20%)</div>
+                <div class="stat-value" id="totalProfit">₹0</div>
+                <div class="stat-sub">Estimated profit margin</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Grand Total Bookings</div>
+                <div class="stat-value" id="grandTotal">0</div>
+                <div class="stat-sub">Total number of confirmed bookings</div>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-10 mb-4">
+            <h3 class="text-xl font-semibold" style="color: white;">Bookings List</h3>
+            <div class="flex gap-2">
+                <button id="refreshBtn" class="btn-delete" style="border-color: var(--neon-green); color: var(--neon-green); padding: 5px 10px;">Refresh Data</button>
+                <button id="resetAllBtn" class="btn-delete">Clear All Data</button>
+            </div>
+        </div>
+
+        <div class="flex gap-4 mb-4">
+            <div class="form-group" style="flex: 1;">
+                <label for="filterDestination" class="text-xs mb-1 block">Filter Destination</label>
+                <select id="filterDestination" style="background: #111; border-color: #333;" class="w-full text-white p-2 rounded-lg outline-none"></select>
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="filterYear" class="text-xs mb-1 block">Filter Year</label>
+                <select id="filterYear" style="background: #111; border-color: #333;" class="w-full text-white p-2 rounded-lg outline-none"></select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="bookingsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Destination</th>
+                        <th>Dates</th>
+                        <th>Nights</th>
+                        <th>Travelers</th>
+                        <th class="amount">Revenue (Est)</th>
+                        <th class="amount">Cost (Est)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsTableBody">
+                    <tr><td colspan="9" class="text-center py-4 opacity-70">No bookings found. Try making one first!</td></tr>
+                </tbody>
+            </table>
+        </div>
+      </div>
+    </section>
+
+  </div> 
+
+  <script>
+    // =================================
+    // DARK MODE / LIGHT MODE TOGGLE
+    // =================================
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const body = document.body;
+
+    // Default force dark mode based on user request #222222 style
+    body.classList.add('dark-mode');
+
+    themeToggleBtn.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      
+      if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+        themeToggleBtn.textContent = '☀️';
+      } else {
+        localStorage.setItem('theme', 'light');
+        themeToggleBtn.textContent = '🌙';
+      }
+    });
+
+    // =================================
+    // LAMP LOGIN LOGIC
+    // =================================
+    let isLampOn = false;
+    const clickSound = new Audio("https://actions.google.com/sounds/v1/ui/button_click.ogg"); 
+
+    function toggleLamp() {
+      isLampOn = !isLampOn;
+      
+      // Play sound
+      clickSound.currentTime = 0; 
+      clickSound.play().catch(e => console.log("Audio prevented by browser:", e));
+
+      const lampRoom = document.getElementById("lampRoomBg");
+      const lampLoginForm = document.getElementById("lampLoginForm");
+      const root = document.documentElement;
+
+      lampRoom.setAttribute("data-on", isLampOn); 
+      root.style.setProperty("--on", isLampOn ? 1 : 0);
+
+      if (isLampOn) {
+        lampLoginForm.classList.add("active"); 
+        // Brighten the "room" card slightly
+        gsap.to(lampRoom, { backgroundColor: "#1a1a1a", duration: 0.6 });
+      } else {
+        lampLoginForm.classList.remove("active"); 
+        // Darken the "room" card
+        gsap.to(lampRoom, { backgroundColor: "#111111", duration: 0.6 });
+      }
+    }
+
+
+    // =================================
+    // GLOBAL SINGLE-PAGE NAVIGATION
+    // =================================
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    function showPage(pageId, element) {
+      // 1. Hide all sections
+      sections.forEach(section => {
+        section.classList.remove('active');
+        section.style.display = 'none';
+      });
+
+      // 2. Show the requested section
+      const targetSection = document.getElementById(pageId);
+      if (targetSection) {
+        targetSection.classList.add('active');
+        targetSection.style.display = 'flex';
+        
+        // Add a slight entrance animation for the newly shown section
+        gsap.fromTo(targetSection, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" });
+      }
+
+      // 3. Update active link in navbar (optional)
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+      });
+      if (element) {
+        element.classList.add('active');
+      }
+      
+      // Special logic for admin/dashboard
+      if (pageId === 'admin-dashboard-section') {
+          renderTable(); 
+      }
+      if (pageId === 'booking-section') {
+          updateBookingSummary(); 
+      }
+      if (pageId === 'payment-section') {
+          loadPaymentDetails(); 
+      }
+      if (pageId === 'tourist-details-section') {
+          loadTouristDetails(); 
+      }
+
+      // Smooth scroll back to the top of the window for the new section
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // =================================
+    // PROFILE & LOGIN LOGIC
+    // =================================
+    const profileToggle = document.getElementById("profileToggle");
+    const profileMenu = document.getElementById("profileMenu");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const profileName = document.getElementById("profileName");
+    const profileEmail = document.getElementById("profileEmail");
+    
+    function loadProfile() {
+      const storedName = localStorage.getItem("userName") || "Guest User";
+      const storedEmail = localStorage.getItem("userEmail") || "guest@example.com";
+      profileName.textContent = storedName;
+      profileEmail.textContent = storedEmail;
+    }
+    
+    // Initial load
+    loadProfile();
+
+    profileToggle.addEventListener("click", () => {
+      profileMenu.classList.toggle("show");
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!profileMenu.contains(e.target) && !profileToggle.contains(e.target)) {
+        profileMenu.classList.remove("show");
+      }
+    });
+
+    // Logout -> go to user login page
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("userName");
+      localStorage.removeItem("userEmail");
+      localStorage.removeItem("isAdminLoggedIn");
+      loadProfile(); 
+      showPage('user-login-section', document.querySelector('[onclick*="user-login-section"]')); 
+      alert("Logged out successfully.");
+    });
+    
+    // Admin Login Logic
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const adminErrorBox = document.getElementById("error");
+    const VALID_ADMIN_ID = "admin123";
+    const VALID_PASSWORD = "admin@123";
+
+    adminLoginForm.addEventListener("submit", function (e) {
+      e.preventDefault(); 
+      const adminIdInput = document.getElementById("adminId").value.trim();
+      const passwordInput = document.getElementById("password").value.trim();
+
+      if (adminIdInput === VALID_ADMIN_ID && passwordInput === VALID_PASSWORD) {
+        adminErrorBox.style.display = "none";
+        localStorage.setItem("isAdminLoggedIn", "true");
+        localStorage.setItem("userName", "Admin Vedha"); 
+        localStorage.setItem("userEmail", "admin@global.com");
+        loadProfile();
+        showPage('admin-dashboard-section', document.querySelector('[onclick*="admin-login-section"]'));
+      } else {
+        adminErrorBox.textContent = "Invalid Admin ID or Password";
+        adminErrorBox.style.display = "block";
+      }
+    });
+    
+    // Lamp User Login Validation Logic
+    const userLoginForm = document.getElementById("userLoginForm");
+    const userLoginError = document.getElementById("userLoginError");
+
+    userLoginForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        const email = document.getElementById("userEmail").value.trim();
+        const password = document.getElementById("userPassword").value.trim();
+        
+        if (email === "user@example.com" && password === "password") {
+            userLoginError.style.display = "none";
+            localStorage.setItem("userName", "Demo User");
+            localStorage.setItem("userEmail", email);
+            loadProfile();
+            showPage('destination-section', document.querySelector('[onclick*="destination-section"]'));
+        } else {
+            userLoginError.textContent = "Invalid Credentials. Use Demo Credentials.";
+            userLoginError.style.display = "block";
+        }
+    });
+
+
+    // =================================
+    // DESTINATION LOGIC
+    // =================================
+    const destinationSelect = document.getElementById("destinationSelect");
+    const fromDate = document.getElementById("fromDate");
+    const toDate = document.getElementById("toDate");
+    const nextToTransport = document.getElementById("nextToTransport");
+    const destinationGrid = document.querySelector(".destination-grid");
+
+    const destinations = [
+        { name: "Goa, India", image: "https://dialtrip.com/wp-content/uploads/2022/04/A-Beautiful-Beach-in-Goa-1024x683-1.jpg", cost: 12000 },
+        { name: "Bali, Indonesia", image: "https://static.thehoneycombers.com/wp-content/uploads/sites/4/2019/08/Ulun-Danu-Beratan-in-Bedugul-Bali-Indonesia-.jpg", cost: 25000 },
+        { name: "Paris, France", image: "https://tse3.mm.bing.net/th/id/OIP.gs0_A6eMe8C3WuNBQ1c4IQHaFC?rs=1&pid=ImgDetMain&o=7&rm=3", cost: 35000 },
+        { name: "London, UK", image: "https://tse2.mm.bing.net/th/id/OIP.j9MqsnpztuYlwnfGT60ifQHaE7?w=5615&h=3743&rs=1&pid=ImgDetMain&o=7&rm=3", cost: 30000 },
+        { name: "Rome, Italy", image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800", cost: 28000 },
+        { name: "Dubai, UAE", image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800", cost: 35000 },
+        { name: "New York, USA", image: "https://thegbm.com/wp-content/uploads/2023/06/new-york-city-was-home-to-the-most-billionaires-in-2022-heres-the-full-list-of-global-cities.jpg", cost: 40000 },
+    ];
+
+    function renderDestinationCards() {
+        destinationGrid.innerHTML = '';
+        destinations.forEach(dest => {
+            const card = document.createElement('div');
+            card.className = 'destination-card';
+            card.setAttribute('data-destination', dest.name);
+            card.innerHTML = `
+                <img src="${dest.image}" alt="${dest.name}">
+                <div class="destination-info">
+                    <h3>${dest.name}</h3>
+                    <p>Starts from ₹${dest.cost.toLocaleString()}</p>
+                </div>
+            `;
+            card.addEventListener('click', () => {
+                destinationSelect.value = dest.name;
+                document.querySelectorAll('.destination-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                checkForm();
+            });
+            destinationGrid.appendChild(card);
+        });
+    }
+    
+    renderDestinationCards(); 
+
+    function checkForm() {
+      const isComplete = destinationSelect.value && fromDate.value && toDate.value;
+      if (isComplete) {
+        const from = new Date(fromDate.value);
+        const to = new Date(toDate.value);
+        nextToTransport.disabled = !(to >= from);
+      } else {
+        nextToTransport.disabled = true;
+      }
+    }
+
+    destinationSelect.onchange = checkForm;
+    fromDate.oninput = checkForm;
+    toDate.oninput = checkForm;
+
+    nextToTransport.addEventListener("click", () => {
+      localStorage.setItem("destination", destinationSelect.value);
+      localStorage.setItem("fromDate", fromDate.value);
+      localStorage.setItem("toDate", toDate.value);
+      
+      const oneDay = 24 * 60 * 60 * 1000;
+      const firstDate = new Date(fromDate.value);
+      const secondDate = new Date(toDate.value);
+      const nights = Math.round(Math.abs((firstDate - secondDate) / oneDay));
+      localStorage.setItem("nights", nights);
+
+      showPage('transport-section', document.querySelector('[onclick*="transport-section"]'));
+    });
+
+    // =================================
+    // TRANSPORT LOGIC
+    // =================================
+    const typeSelect = document.getElementById("typeSelect");
+    const optionSelect = document.getElementById("optionSelect");
+    const extraFields = document.getElementById("extraFields");
+    const classType = document.getElementById("classType");
+    const nextBtnTransport = document.getElementById("nextBtn");
+    
+    let finalCost = 0;
+
+    const transportData = {
+      "Flight": {
+        costs: [
+          { label: "Economy: ₹5,000", value: 5000 },
+          { label: "Business: ₹15,000", value: 15000 }
+        ],
+        airlines: ["Indigo", "Air India", "Vistara", "Emirates"]
+      },
+      "Train": {
+        costs: [
+          { label: "Sleeper: ₹800", value: 800 },
+          { label: "AC 3-Tier: ₹1500", value: 1500 },
+          { label: "AC 1st Class: ₹3000", value: 3000 }
+        ],
+        airlines: []
+      },
+      "Bus": {
+        costs: [
+          { label: "Non-AC: ₹500", value: 500 },
+          { label: "AC Sleeper: ₹1200", value: 1200 }
+        ],
+        airlines: []
+      }
+    };
+
+    typeSelect.addEventListener("change", () => {
+      const type = typeSelect.value;
+      document.getElementById("optionSelectWrapper").style.display = type ? "block" : "none";
+      optionSelect.innerHTML = `<option value="">Select option</option>`;
+      extraFields.innerHTML = "";
+      nextBtnTransport.disabled = true;
+
+      if (!type) return;
+
+      transportData[type].costs.forEach(c => {
+        optionSelect.innerHTML += `<option value="${c.value}">${c.label}</option>`;
+      });
+    });
+
+    optionSelect.addEventListener("change", () => {
+      finalCost = Number(optionSelect.value);
+      extraFields.innerHTML = "";
+      nextBtnTransport.disabled = !finalCost;
+
+      if (typeSelect.value === "Flight") {
+        extraFields.innerHTML = `
+          <label for="flightName">Select Airline</label>
+          <select id="flightName" class="w-full p-2 border border-gray-300 rounded-lg" style="background: #111; color: white; border-color: #444;">
+            <option value="">Select Airline</option>
+            ${transportData.Flight.airlines.map(a => `<option>${a}</option>`).join("")}
+          </select>`;
+      }
+    });
+
+    nextBtnTransport.addEventListener("click", () => {
+      localStorage.setItem("transportType", typeSelect.value);
+      localStorage.setItem("transportCost", String(finalCost));
+      localStorage.setItem("classType", classType.value);
+      
+      let flight = "N/A";
+      if (typeSelect.value === "Flight") {
+        flight = document.getElementById("flightName").value || "N/A";
+        if (flight === "N/A") {
+            alert("Please select an Airline");
+            return;
+        }
+      }
+      localStorage.setItem("flightName", flight);
+
+      loadHotels();
+      showPage('hotels-section', document.querySelector('[onclick*="hotels-section"]'));
+    });
+    
+    // =================================
+    // HOTELS LOGIC
+    // =================================
+    
+    const allHotels = [
+      // Goa
+      { name: "Park Hyatt Goa Resort", destination: "Goa, India", description: "Luxury beachfront resort", price: 5000, image: "https://i0.wp.com/www.ahoymatey.blog/wp-content/uploads/2018/08/The-Entrance-to-the-Resort.-Courtesy-Park-Hyatt-Goa-Resort-And-Spa.jpg?resize=768%2C432&ssl=1" },
+      { name: "W Goa", destination: "Goa, India", description: "Trendy, lively resort with stunning views", price: 8000, image: "https://www.thepinnaclelist.com/wp-content/uploads/2021/07/006-W-Goa-Vagator-Beach-Luxury-Resort-Goa-India-ROCKPOOL-Twilight-848x565.jpg" },
+      { name: "Taj Exotica Resort & Spa", destination: "Goa, India", description: "Exclusive, spacious villas", price: 12000, image: "https://th.bing.com/th?id=OLC.tVHLDQKdPS%2bX8Q480x360&w=200&h=200&c=8&rs=1&qlt=90&o=6&cdv=1&pid=Local" },
+      
+      // Bali
+      { name: "The Edge Bali", destination: "Bali, Indonesia", description: "Cliff-front luxury villas", price: 15000, image: "https://images.unsplash.com/photo-1537996194471-e657df970f13?w=800" },
+      { name: "Mulia Resort", destination: "Bali, Indonesia", description: "Stunning resort with ocean pool", price: 12000, image: "https://images.unsplash.com/photo-1570213489059-0aac6626cade?w=800" },
+      { name: "Ayana Resort and Spa", destination: "Bali, Indonesia", description: "Award-winning cliffside resort", price: 18000, image: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800" },
+      
+      // Paris
+      { name: "Ritz Paris", destination: "Paris, France", description: "Iconic luxury in the heart of Paris", price: 45000, image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800" },
+      { name: "Le Bristol Paris", destination: "Paris, France", description: "Elegant Parisian palace", price: 38000, image: "https://images.unsplash.com/photo-1522093537031-3ee69cce1960?w=800" },
+      { name: "Shangri-La Paris", destination: "Paris, France", description: "Stunning views of the Eiffel Tower", price: 42000, image: "https://images.unsplash.com/photo-1542314831-c6a4d27d9e2b?w=800" },
+      
+      // London
+      { name: "The Savoy", destination: "London, UK", description: "Historic luxury hotel", price: 25000, image: "https://images.unsplash.com/photo-1542314831-c6a4d27d9e2b?w=800" },
+      { name: "The Ritz London", destination: "London, UK", description: "World-renowned 5-star hotel", price: 30000, image: "https://img.freepik.com/free-photo/luxury-bedroom-hotel_1150-10836.jpg" },
+      { name: "London Royal Suites", destination: "London, UK", description: "Elegant hotel near the Thames", price: 18000, image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800" },
+      
+      // Rome
+      { name: "Rome Heritage Inn", destination: "Rome, Italy", description: "Historic charm in city center", price: 15000, image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800" },
+      { name: "Hotel Eden", destination: "Rome, Italy", description: "Refined hotel with panoramic views", price: 22000, image: "https://images.unsplash.com/photo-1534612899740-55c821a90129?w=800" },
+      { name: "Hassler Roma", destination: "Rome, Italy", description: "Legendary luxury atop the Spanish Steps", price: 28000, image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800" },
+      
+      // Dubai
+      { name: "Dubai Skyview Towers", destination: "Dubai, UAE", description: "Premium skyline views", price: 24000, image: "https://images.unsplash.com/photo-1535827841776-24afc1e255ac?w=800" },
+      { name: "Burj Al Arab", destination: "Dubai, UAE", description: "7-star iconic luxury", price: 85000, image: "https://images.unsplash.com/photo-1582653689398-0f04c7c88085?w=800" },
+      { name: "Atlantis The Palm", destination: "Dubai, UAE", description: "Ocean-themed resort with waterpark", price: 35000, image: "https://images.unsplash.com/photo-1605538032432-a9f0c0d9baea?w=800" },
+      
+      // New York
+      { name: "The Plaza", destination: "New York, USA", description: "Historic landmark near Central Park", price: 40000, image: "https://images.unsplash.com/photo-1500854907106-96b014316d3e?w=800" },
+      { name: "Waldorf Astoria", destination: "New York, USA", description: "Classic Manhattan luxury", price: 35000, image: "https://images.unsplash.com/photo-1517840901100-8179e982acb7?w=800" },
+      { name: "The Ritz-Carlton", destination: "New York, USA", description: "5-star luxury by Central Park", price: 48000, image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800" }
+    ];
+
+    let selectedHotel = null;
+    let selectedHotelCost = 0;
+
+    const hotelGrid = document.getElementById("hotelGrid");
+    const selectedDestinationSpan = document.getElementById("selectedDestination");
+    const nextToBookingBtn = document.getElementById("nextToBooking");
+    
+    function loadHotels() {
+      const destination = localStorage.getItem("destination") || "Your Destination";
+      const nights = Number(localStorage.getItem("nights") || 1);
+      
+      selectedDestinationSpan.textContent = destination;
+      hotelGrid.innerHTML = '';
+      nextToBookingBtn.disabled = true;
+      selectedHotel = null;
+      selectedHotelCost = 0;
+      localStorage.removeItem("hotelName");
+      localStorage.removeItem("hotelCost");
+
+      const filteredHotels = allHotels.filter(h => h.destination === destination);
+      const hotelsToDisplay = filteredHotels.length > 0 ? filteredHotels : allHotels;
+
+      hotelsToDisplay.forEach(hotel => {
+        const totalCost = hotel.price * nights;
+        const card = document.createElement("div");
+        card.className = "hotel-card";
+
+        card.innerHTML = `
+          <img src="${hotel.image}" alt="${hotel.name}">
+          <div class="hotel-content">
+            <h3>${hotel.name}</h3>
+            <p>${hotel.description}</p>
+            <p><strong>Total for ${nights} nights: ₹${totalCost.toLocaleString()}</strong></p>
+            <button data-name="${hotel.name}" data-cost="${totalCost}">Select Hotel</button>
+          </div>
+        `;
+        
+        card.querySelector('button').addEventListener('click', (e) => {
+          selectedHotel = e.target.getAttribute('data-name');
+          selectedHotelCost = Number(e.target.getAttribute('data-cost'));
+          
+          document.querySelectorAll('.hotel-card').forEach(c => c.style.border = 'none');
+          card.style.border = '3px solid var(--neon-green)';
+          nextToBookingBtn.disabled = false;
+        });
+
+        hotelGrid.appendChild(card);
+      });
+    }
+
+ nextToBookingBtn.addEventListener('click', () => {
+    console.log("Hotel:", selectedHotel, "Cost:", selectedHotelCost);
+
+    if (selectedHotel && selectedHotelCost !== undefined && selectedHotelCost !== null) {
+        localStorage.setItem("hotelName", selectedHotel);
+        localStorage.setItem("totalHotelCost", String(selectedHotelCost));
+        
+        showPage('booking-section', document.querySelector('[onclick*="booking-section"]'));
+    } else {
+        alert("Please select a hotel before proceeding.");
+    }
+});
+
+    // =================================
+    // BOOKING/TRAVELER DETAILS LOGIC
+    // =================================
+    function updateBookingSummary() {
+      const destination = localStorage.getItem("destination") || "N/A";
+      const fromDate = localStorage.getItem("fromDate") || "N/A";
+      const toDate = localStorage.getItem("toDate") || "N/A";
+      const nights = localStorage.getItem("nights") || "N/A";
+      const transportType = localStorage.getItem("transportType") || "N/A";
+      const flightName = localStorage.getItem("flightName") || "N/A";
+      const classType = localStorage.getItem("classType") || "N/A";
+      const hotelName = localStorage.getItem("hotelName") || "N/A";
+      const transportCost = localStorage.getItem("transportCost") || "0";
+      const hotelCost = localStorage.getItem("totalHotelCost") || "0";
+      
+      document.getElementById("destinationValue").textContent = destination;
+      document.getElementById("datesValue").textContent = `${fromDate} to ${toDate}`;
+      document.getElementById("nightsValue").textContent = nights;
+      document.getElementById("transportValue").textContent = transportType;
+      document.getElementById("flightNameValue").textContent = flightName;
+      document.getElementById("classTypeValue").textContent = classType;
+      document.getElementById("hotelNameValue").textContent = hotelName;
+      document.getElementById("transportCostValue").textContent = `₹${Number(transportCost).toLocaleString()}`;
+      document.getElementById("hotelCostValue").textContent = `₹${Number(hotelCost).toLocaleString()}`;
+    }
+
+    const nextToPaymentBtn = document.getElementById("nextToPayment");
+    nextToPaymentBtn.addEventListener("click", function () {
+      const name = document.getElementById("travelerName").value.trim();
+      const email = document.getElementById("travelerEmail").value.trim();
+      const phone = document.getElementById("travelerPhone").value.trim();
+      const num = document.getElementById("numTravelers").value.trim();
+
+      if (!name || !email || !phone || !num) {
+        alert("Please fill all traveler details!");
+        return;
+      }
+      
+      if (Number(num) <= 0) {
+          alert("Number of travelers must be at least 1.");
+          return;
+      }
+
+      localStorage.setItem("travelerName", name);
+      localStorage.setItem("travelerEmail", email);
+      localStorage.setItem("travelerPhone", phone);
+      localStorage.setItem("numTravelers", num);
+
+      showPage('payment-section', document.querySelector('[onclick*="payment-section"]'));
+    });
+
+    // =================================
+    // NEW: GSAP SUCCESS ANIMATION
+    // =================================
+    function triggerSuccessAnimation(onComplete) {
+      const overlay = document.getElementById("successOverlay");
+      overlay.style.display = "flex";
+      
+      // Generate confetti particles matching the Neon palette
+      for(let i=0; i<40; i++) {
+        let particle = document.createElement("div");
+        particle.className = "particle";
+        let size = Math.random() * 10 + 5;
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
+        particle.style.background = ["#89E900", "#a5ff2a", "#67b500", "#ffffff"][Math.floor(Math.random() * 4)];
+        document.querySelector(".success-check-wrap").appendChild(particle);
+        
+        gsap.fromTo(particle, 
+          { x: 60, y: 60, opacity: 1 },
+          {
+            x: 60 + (Math.random() - 0.5) * 400,
+            y: 60 + (Math.random() - 0.5) * 400,
+            opacity: 0,
+            duration: 1 + Math.random(),
+            ease: "power2.out",
+            delay: 0.6
+          }
+        );
+      }
+
+      const tl = gsap.timeline({ onComplete: () => {
+          setTimeout(() => {
+              gsap.to(overlay, {opacity: 0, duration: 0.5, onComplete: () => {
+                  overlay.style.display = "none";
+                  // Clean up particles
+                  document.querySelectorAll('.particle').forEach(p => p.remove());
+                  if (onComplete) onComplete();
+              }});
+          }, 1500); // Hold the success screen for 1.5 seconds
+      }});
+
+      tl.to(overlay, {opacity: 1, duration: 0.3})
+        .fromTo(".success-circle", {strokeDashoffset: 166}, {strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut"})
+        .fromTo(".success-check", {strokeDashoffset: 48}, {strokeDashoffset: 0, duration: 0.4, ease: "power2.out"})
+        .fromTo("#successText", {y: 20, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)"}, "-=0.2");
+    }
+
+    // =================================
+    // PAYMENT LOGIC
+    // =================================
+    const radios = document.querySelectorAll("input[name='paymentMethod']");
+    const upiSection = document.getElementById("upiSection");
+    const cardSection = document.getElementById("cardSection");
+    const payNowBtn = document.getElementById("payNow");
+    const completeUpiBtn = document.getElementById("completeUpi");
+    
+    const transportCostBox = document.getElementById("transportCostBox");
+    const hotelCostBox = document.getElementById("hotelCostBox");
+    const totalAmountBox = document.getElementById("totalAmountBox");
+    const qrAmountBox = document.getElementById("qrAmountBox");
+    const numTravelersBox = document.getElementById("numTravelersBox");
+
+    function goToTouristDetails() {
+        const totalTransportCost = Number(localStorage.getItem("transportCost") || 0);
+        const totalHotelCost = Number(localStorage.getItem("totalHotelCost") || 0);
+        const numTravelers = Number(localStorage.getItem("numTravelers") || 1);
+        const finalTotalAmount = (totalTransportCost * numTravelers) + totalHotelCost;
+        
+        const newBooking = {
+          id: `booking-${Date.now()}`,
+          name: localStorage.getItem("travelerName"),
+          destination: localStorage.getItem("destination"),
+          fromDate: localStorage.getItem("fromDate"),
+          toDate: localStorage.getItem("toDate"),
+          nights: Number(localStorage.getItem("nights")),
+          travelers: numTravelers,
+          revenue: finalTotalAmount,
+          cost: Math.round(finalTotalAmount * 0.8) 
+        };
+
+        let bookings = [];
+        const existing = localStorage.getItem("bookings");
+        if (existing) {
+          try {
+            bookings = JSON.parse(existing);
+          } catch (e) {
+            bookings = [];
+          }
+        }
+        bookings.push(newBooking);
+        localStorage.setItem("bookings", JSON.stringify(bookings));
+        
+        showPage('tourist-details-section', document.querySelector('[onclick*="tourist-details-section"]'));
+        
+        // Trigger ticket pop-up effect
+        setTimeout(() => {
+          if (document.getElementById('boardingPassCard')) {
+            document.getElementById('boardingPassCard').classList.add('visible');
+          }
+        }, 100);
+    }
+
+    function loadPaymentDetails() {
+      const numTravelers = Number(localStorage.getItem("numTravelers") || 1);
+      const totalTransportCost = Number(localStorage.getItem("transportCost") || 0);
+      const totalHotelCost = Number(localStorage.getItem("totalHotelCost") || 0);
+      
+      const totalTransportForTrip = totalTransportCost * numTravelers;
+      const totalAmount = totalTransportForTrip + totalHotelCost;
+
+      numTravelersBox.textContent = `${numTravelers}`;
+      transportCostBox.textContent = `₹${totalTransportForTrip.toLocaleString()}`;
+      hotelCostBox.textContent = `₹${totalHotelCost.toLocaleString()}`;
+      totalAmountBox.textContent = `₹${totalAmount.toLocaleString()}`;
+      qrAmountBox.textContent = `₹${totalAmount.toLocaleString()}`;
+      
+      upiSection.style.display = "none";
+      cardSection.style.display = "block";
+      document.querySelector("input[name='paymentMethod'][value='card']").checked = true;
+    }
+
+    radios.forEach(r => {
+      r.addEventListener("change", () => {
+        if (r.value === "upi") {
+          upiSection.style.display = "block";
+          cardSection.style.display = "none";
+          payNowBtn.style.display = "none";
+          completeUpiBtn.style.display = "block";
+        } else {
+          upiSection.style.display = "none";
+          cardSection.style.display = "block";
+          payNowBtn.style.display = "block";
+          completeUpiBtn.style.display = "none";
+        }
+        // Small GSAP pop effect on switch
+        gsap.fromTo("#paymentContainerCard", { scale: 0.98 }, { scale: 1, duration: 0.3, ease: "back.out(1.5)" });
+      });
+    });
+
+    payNowBtn.addEventListener('click', () => {
+      if (document.querySelector("input[name='paymentMethod']:checked").value === "card") {
+          const cardNumber = document.getElementById("cardNumber").value;
+          const expiry = document.getElementById("expiry").value;
+          const cvv = document.getElementById("cvv").value;
+
+          if (!cardNumber || !expiry || !cvv || cardNumber.length < 16 || cvv.length < 3) {
+              alert("Please enter valid card details.");
+              return;
+          }
+          
+          triggerSuccessAnimation(() => {
+              payNowBtn.classList.add("success");
+              payNowBtn.textContent = '✓ Payment Successful';
+              goToTouristDetails();
+          });
+      }
+    });
+
+    completeUpiBtn.addEventListener('click', () => {
+        triggerSuccessAnimation(() => {
+            completeUpiBtn.classList.add("success");
+            completeUpiBtn.textContent = "✓ Payment Successful";
+            goToTouristDetails();
+        });
+    });
+    
+    // =================================
+    // TOURIST DETAILS LOGIC
+    // =================================
+    function loadTouristDetails() {
+        const travelerName = localStorage.getItem("travelerName") || "N/A";
+        const numTravelers = localStorage.getItem("numTravelers") || "N/A";
+        const destination = localStorage.getItem("destination") || "N/A";
+        const fromDate = localStorage.getItem("fromDate") || "N/A";
+        const toDate = localStorage.getItem("toDate") || "N/A";
+        const transportType = localStorage.getItem("transportType") || "N/A";
+        const flightName = localStorage.getItem("flightName") || "";
+        const classType = localStorage.getItem("classType") || "N/A";
+        const hotelName = localStorage.getItem("hotelName") || "N/A";
+        
+        const totalTransportCost = Number(localStorage.getItem("transportCost") || 0);
+        const totalHotelCost = Number(localStorage.getItem("totalHotelCost") || 0);
+        const totalTravelers = Number(localStorage.getItem("numTravelers") || 1);
+        const totalAmount = ((totalTransportCost * totalTravelers) + totalHotelCost).toLocaleString();
+        
+        document.getElementById("travelerNameValue").textContent = travelerName;
+        document.getElementById("numTravelersValue").textContent = numTravelers;
+        if (document.getElementById("travelerPhoneValue")) {
+            document.getElementById("travelerPhoneValue").textContent = localStorage.getItem("travelerPhone") || "N/A";
+        }
+        document.getElementById("destinationValueTrip").textContent = destination;
+        document.getElementById("fromDateValue").textContent = fromDate;
+        document.getElementById("toDateValue").textContent = toDate;
+        
+        const transportString = flightName && flightName !== "N/A" 
+            ? `${transportType} - ${flightName} (${classType})` 
+            : `${transportType} (${classType})`;
+        
+        document.getElementById("transportValueTrip").textContent = transportString;
+        document.getElementById("hotelNameValueTrip").textContent = hotelName;
+        document.getElementById("totalCostValueTrip").textContent = `₹${totalAmount}`;
+        
+        if (document.getElementById('boardingPassCard')) {
+            document.getElementById('boardingPassCard').classList.remove('visible');
+            setTimeout(() => {
+              document.getElementById('boardingPassCard').classList.add('visible');
+            }, 100);
+        }
+    }
+
+    // =================================
+    // ADMIN DASHBOARD LOGIC
+    // =================================
+    const filterDestination = document.getElementById("filterDestination");
+    const filterYear = document.getElementById("filterYear");
+    const bookingsTableBody = document.getElementById("bookingsTableBody");
+    const totalTravelersEl = document.getElementById("totalTravelers");
+    const totalRevenueEl = document.getElementById("totalRevenue");
+    const totalProfitEl = document.getElementById("totalProfit");
+    const grandTotalEl = document.getElementById("grandTotal");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    
+    function formatINR(amount) {
+      return `₹${Number(amount).toLocaleString('en-IN', { minimumFractionDigits: 0 })}`;
+    }
+
+    function loadBookingsFromLocalStorage() {
+      const stored = localStorage.getItem("bookings");
+      if (!stored) return [];
+      try {
+        const arr = JSON.parse(stored);
+        if (Array.isArray(arr)) {
+          return arr.map((b, index) => ({
+            ...b,
+            id: b.id || `sample-${index + 1}`
+          }));
+        }
+        return [];
+      } catch (e) {
+        return [];
+      }
+    }
+    
+    function saveBookingsToLocalStorage(bookingsArray) {
+        localStorage.setItem("bookings", JSON.stringify(bookingsArray));
+    }
+
+    function populateFilters() {
+      const allBookings = loadBookingsFromLocalStorage();
+      const destinations = [...new Set(allBookings.map(b => b.destination))].sort();
+      const years = [...new Set(allBookings.map(b => new Date(b.fromDate).getFullYear()))].sort((a, b) => b - a);
+
+      filterDestination.innerHTML = '<option value="">All Destinations</option>';
+      destinations.forEach(d => {
+        filterDestination.innerHTML += `<option>${d}</option>`;
+      });
+
+      filterYear.innerHTML = '<option value="">All Years</option>';
+      years.forEach(y => {
+        filterYear.innerHTML += `<option>${y}</option>`;
+      });
+      
+      filterDestination.value = filterDestination.value;
+      filterYear.value = filterYear.value;
+    }
+
+    function renderTable() {
+      const allBookings = loadBookingsFromLocalStorage();
+      const selectedDestination = filterDestination.value;
+      const selectedYear = filterYear.value;
+
+      let filteredBookings = allBookings.filter(b => {
+        const matchesDestination = !selectedDestination || b.destination === selectedDestination;
+        const matchesYear = !selectedYear || new Date(b.fromDate).getFullYear() === Number(selectedYear);
+        return matchesDestination && matchesYear;
+      });
+
+      let totalTravelers = 0;
+      let totalRevenue = 0;
+      let grandTotal = filteredBookings.length;
+
+      bookingsTableBody.innerHTML = '';
+      
+      if (grandTotal === 0) {
+          bookingsTableBody.innerHTML = '<tr><td colspan="9" class="text-center py-4 opacity-70">No bookings found matching filters.</td></tr>';
+      }
+
+      filteredBookings.forEach((t, index) => {
+        totalTravelers += t.travelers;
+        totalRevenue += t.revenue;
+        
+        const boostedRevenue = t.revenue; 
+        const boostedCost = t.cost;     
+        const profit = boostedRevenue - boostedCost; 
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${t.name || 'N/A'}</td>
+          <td>${t.destination || 'N/A'}</td>
+          <td>${t.fromDate || 'N/A'} - ${t.toDate || 'N/A'}</td>
+          <td>${t.nights || 0}</td>
+          <td>${t.travelers || 0}</td>
+          <td class="amount">${formatINR(boostedRevenue)}</td>
+          <td class="amount">${formatINR(boostedCost)}</td>
+          <td><button class="btn-delete" data-id="${t.id}">Delete</button></td>
+        `;
+        bookingsTableBody.appendChild(row);
+      });
+
+      const totalProfit = totalRevenue * 0.2; 
+      
+      totalTravelersEl.textContent = totalTravelers.toLocaleString();
+      totalRevenueEl.textContent = formatINR(totalRevenue);
+      totalProfitEl.textContent = formatINR(totalProfit);
+      grandTotalEl.textContent = grandTotal.toLocaleString();
+
+      attachDeleteHandlers();
+    }
+
+    function attachDeleteHandlers() {
+      const deleteButtons = document.querySelectorAll(".btn-delete");
+      deleteButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          if (!id) return;
+
+          if (!confirm("Are you sure you want to delete this booking?")) return;
+
+          const current = loadBookingsFromLocalStorage();
+          const updated = current.filter(b => b.id !== id);
+          saveBookingsToLocalStorage(updated);
+          populateFilters();
+          renderTable();
+        });
+      });
+    }
+
+    filterDestination.addEventListener("change", renderTable);
+    filterYear.addEventListener("change", renderTable);
+
+    resetAllBtn.addEventListener("click", () => {
+      if (!confirm("This will clear all saved bookings from localStorage. Continue?")) return;
+      localStorage.removeItem("bookings");
+      alert("All booking data cleared. Reloading dashboard.");
+      showPage('admin-dashboard-section', document.querySelector('[onclick*="admin-login-section"]'));
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      populateFilters();
+      renderTable();
+      alert("Data Refreshed!");
+    });
+
+    populateFilters();
+    renderTable(); 
+
+    // =================================
+    // INITIALIZATION
+    // =================================
+    document.addEventListener('DOMContentLoaded', () => {
+        // Start on the user login page to show off the lamp
+        showPage('user-login-section', document.querySelector('[onclick*="user-login-section"]'));
+    });
+
+  </script>
+
+</body>
+</html>
