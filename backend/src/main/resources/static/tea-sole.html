@@ -14,7 +14,9 @@
   </style>
 </head>
 <body>
-
+<img src="assets/tea-sole-logo.png"
+     alt="TEA SOLÉ Logo"
+     class="tea-sole-logo">
   <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Dark Mode">
     🌙
   </button>
@@ -37,9 +39,7 @@
   </div>
 
   <div class="navbar">
-    <a href="#" class="brand-logo" onclick="showPage('destination-section', this); return false;" aria-label="TEA SOLÉ home">
-      <img src="assets/tea-sole-logo.png" alt="TEA SOLÉ — Beyond the Usual" class="brand-logo-img">
-    </a>
+    <div class="nav-left">TEA SOLÉ <span style="display:block;font-size:.65em;letter-spacing:.18em;">BEYOND THE USUAL.</span></div>
     <div class="nav-links">
       <a href="#" onclick="showPage('user-login-section', this)">Login</a>
       <a href="#" onclick="showPage('destination-section', this)" class="active">Explore Hills</a>
@@ -401,7 +401,7 @@
           <article class="payment-info"><h3 class="text-lg font-bold">Eco Retreats</h3><p>Explore nature-conscious stays that encourage responsible tourism.</p></article>
         </div>
         <p style="margin-top:1rem;">Use the existing <strong>Booking &amp; Stays</strong> section to explore the current demonstration hotel-selection flow. Listings are demo content until verified accommodation data is connected.</p>
-        <button class="btn-primary" type="button" onclick="showPage('hotels-section', this)">Explore available demo stays</button>
+        <button class="btn-primary" type="button" onclick="showPage('hotels-section', document.querySelector('[onclick*=\'hotels-section\']'))">Explore available demo stays</button>
       </div>
     </section>
 
@@ -414,7 +414,7 @@
         <div class="payment-info" style="margin-top:1.5rem;">
           <h3 class="text-lg font-bold mb-2">Plan your journey in three steps</h3>
           <ol class="list-decimal list-inside space-y-2"><li>Select a hill-station destination and travel dates.</li><li>Choose transport and review accommodation options.</li><li>Keep your trip summary available for offline reference.</li></ol>
-          <button type="button" class="btn-primary" style="margin-top:1rem;" onclick="showPage('destination-section', this)">Start planning</button>
+          <button type="button" class="btn-primary" style="margin-top:1rem;" onclick="showPage('destination-section', null)">Start planning</button>
         </div>
       </div>
     </section>
@@ -999,8 +999,7 @@
     let selectedHotelCost = 0;
 
     const hotelGrid = document.getElementById("hotelGrid");
-    const selectedDestinationSpan = document.getElementById("selectedDestination");
-    const nextToBookingBtn = document.getElementById("nextToBooking");
+    const selectedDestinationSpan = document.getElementById("selectedDestination");    const nextToBookingBtn = document.getElementById("nextToBooking");
     
     function loadHotels() {
       const destination = localStorage.getItem("destination") || "Your Destination";
@@ -1171,44 +1170,54 @@
     const qrAmountBox = document.getElementById("qrAmountBox");
     const numTravelersBox = document.getElementById("numTravelersBox");
 
-    function goToTouristDetails() {
+    async function goToTouristDetails() {
         const totalTransportCost = Number(localStorage.getItem("transportCost") || 0);
         const totalHotelCost = Number(localStorage.getItem("totalHotelCost") || 0);
         const numTravelers = Number(localStorage.getItem("numTravelers") || 1);
         const finalTotalAmount = (totalTransportCost * numTravelers) + totalHotelCost;
-        
+
         const newBooking = {
-          id: `booking-${Date.now()}`,
-          name: localStorage.getItem("travelerName"),
-          destination: localStorage.getItem("destination"),
-          fromDate: localStorage.getItem("fromDate"),
-          toDate: localStorage.getItem("toDate"),
-          nights: Number(localStorage.getItem("nights")),
-          travelers: numTravelers,
-          revenue: finalTotalAmount,
-          cost: Math.round(finalTotalAmount * 0.8) 
+            name: localStorage.getItem("travelerName") || "",
+            destination: localStorage.getItem("destination") || "",
+            dates: `${localStorage.getItem("fromDate") || ""} to ${localStorage.getItem("toDate") || ""}`,
+            nights: Number(localStorage.getItem("nights") || 0),
+            travelers: numTravelers,
+            revenue: finalTotalAmount,
+            cost: Math.round(finalTotalAmount * 0.8)
         };
 
-        let bookings = [];
-        const existing = localStorage.getItem("bookings");
-        if (existing) {
-          try {
-            bookings = JSON.parse(existing);
-          } catch (e) {
-            bookings = [];
-          }
+        try {
+            const response = await fetch('/api/bookings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newBooking)
+            });
+
+            if (!response.ok) {
+                const message = await response.text();
+                throw new Error(message || 'Booking could not be saved.');
+            }
+
+            const savedBooking = await response.json();
+            localStorage.setItem('latestBookingId', String(savedBooking.id));
+
+            // Keep a local display copy for the travel-pass interface only.
+            const localBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            localBookings.push({
+                ...savedBooking,
+                fromDate: localStorage.getItem('fromDate') || '',
+                toDate: localStorage.getItem('toDate') || ''
+            });
+            localStorage.setItem('bookings', JSON.stringify(localBookings));
+
+            showPage('tourist-details-section', document.querySelector('[onclick*="tourist-details-section"]'));
+            setTimeout(() => {
+                document.getElementById('boardingPassCard')?.classList.add('visible');
+            }, 100);
+        } catch (error) {
+            console.error('Booking save error:', error);
+            alert('The demo payment animation completed, but the booking could not be saved to the database. Please check that the backend is running and try again. No database booking confirmation was created.');
         }
-        bookings.push(newBooking);
-        localStorage.setItem("bookings", JSON.stringify(bookings));
-        
-        showPage('tourist-details-section', document.querySelector('[onclick*="tourist-details-section"]'));
-        
-        // Trigger ticket pop-up effect
-        setTimeout(() => {
-          if (document.getElementById('boardingPassCard')) {
-            document.getElementById('boardingPassCard').classList.add('visible');
-          }
-        }, 100);
     }
 
     function loadPaymentDetails() {
@@ -1336,136 +1345,172 @@
       return `₹${Number(amount).toLocaleString('en-IN', { minimumFractionDigits: 0 })}`;
     }
 
-    function loadBookingsFromLocalStorage() {
-      const stored = localStorage.getItem("bookings");
-      if (!stored) return [];
-      try {
-        const arr = JSON.parse(stored);
-        if (Array.isArray(arr)) {
-          return arr.map((b, index) => ({
-            ...b,
-            id: b.id || `sample-${index + 1}`
-          }));
-        }
-        return [];
-      } catch (e) {
-        return [];
-      }
-    }
-    
-    function saveBookingsToLocalStorage(bookingsArray) {
-        localStorage.setItem("bookings", JSON.stringify(bookingsArray));
+    // Retrieve the latest bookings from Spring Boot and MySQL.
+    let dashboardBookings = [];
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
     }
 
-    function populateFilters() {
-      const allBookings = loadBookingsFromLocalStorage();
-      const destinations = [...new Set(allBookings.map(b => b.destination))].sort();
-      const years = [...new Set(allBookings.map(b => new Date(b.fromDate).getFullYear()))].sort((a, b) => b - a);
+    async function loadBookingsFromDatabase() {
+      const response = await fetch('/api/bookings');
+      if (!response.ok) throw new Error('Unable to load bookings from the database.');
+      const bookings = await response.json();
+
+      return bookings.map(booking => {
+        const dateParts = String(booking.dates || '').split(' to ');
+        return {
+          ...booking,
+          fromDate: dateParts[0] || '',
+          toDate: dateParts.slice(1).join(' to ') || ''
+        };
+      });
+    }
+
+    function populateFilters(allBookings) {
+      const previousDestination = filterDestination.value;
+      const previousYear = filterYear.value;
+      const destinations = [...new Set(allBookings.map(b => b.destination).filter(Boolean))].sort();
+      const years = [...new Set(allBookings
+        .map(b => new Date(b.fromDate).getFullYear())
+        .filter(year => Number.isFinite(year)))].sort((a, b) => b - a);
 
       filterDestination.innerHTML = '<option value="">All Destinations</option>';
-      destinations.forEach(d => {
-        filterDestination.innerHTML += `<option>${d}</option>`;
+      destinations.forEach(destination => {
+        const option = document.createElement('option');
+        option.value = destination;
+        option.textContent = destination;
+        filterDestination.appendChild(option);
       });
 
       filterYear.innerHTML = '<option value="">All Years</option>';
-      years.forEach(y => {
-        filterYear.innerHTML += `<option>${y}</option>`;
+      years.forEach(year => {
+        const option = document.createElement('option');
+        option.value = String(year);
+        option.textContent = String(year);
+        filterYear.appendChild(option);
       });
-      
-      filterDestination.value = filterDestination.value;
-      filterYear.value = filterYear.value;
+
+      filterDestination.value = destinations.includes(previousDestination) ? previousDestination : '';
+      filterYear.value = years.includes(Number(previousYear)) ? previousYear : '';
     }
 
-    function renderTable() {
-      const allBookings = loadBookingsFromLocalStorage();
-      const selectedDestination = filterDestination.value;
-      const selectedYear = filterYear.value;
+    async function renderTable() {
+      bookingsTableBody.innerHTML = '<tr><td colspan="9" class="text-center py-4">Loading bookings...</td></tr>';
 
-      let filteredBookings = allBookings.filter(b => {
-        const matchesDestination = !selectedDestination || b.destination === selectedDestination;
-        const matchesYear = !selectedYear || new Date(b.fromDate).getFullYear() === Number(selectedYear);
-        return matchesDestination && matchesYear;
-      });
+      try {
+        dashboardBookings = await loadBookingsFromDatabase();
+        populateFilters(dashboardBookings);
 
-      let totalTravelers = 0;
-      let totalRevenue = 0;
-      let grandTotal = filteredBookings.length;
+        const selectedDestination = filterDestination.value;
+        const selectedYear = filterYear.value;
+        const filteredBookings = dashboardBookings.filter(booking => {
+          const matchesDestination = !selectedDestination || booking.destination === selectedDestination;
+          const year = new Date(booking.fromDate).getFullYear();
+          const matchesYear = !selectedYear || year === Number(selectedYear);
+          return matchesDestination && matchesYear;
+        });
 
-      bookingsTableBody.innerHTML = '';
-      
-      if (grandTotal === 0) {
+        let totalTravelers = 0;
+        let totalRevenue = 0;
+        let totalProfit = 0;
+        bookingsTableBody.innerHTML = '';
+
+        if (filteredBookings.length === 0) {
           bookingsTableBody.innerHTML = '<tr><td colspan="9" class="text-center py-4 opacity-70">No bookings found matching filters.</td></tr>';
+        }
+
+        filteredBookings.forEach(booking => {
+          const revenue = Number(booking.revenue) || 0;
+          const cost = Number(booking.cost) || 0;
+          const profit = revenue - cost;
+          totalTravelers += Number(booking.travelers) || 0;
+          totalRevenue += revenue;
+          totalProfit += profit;
+
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${escapeHTML(booking.id)}</td>
+            <td>${escapeHTML(booking.name || 'N/A')}</td>
+            <td>${escapeHTML(booking.destination || 'N/A')}</td>
+            <td>${escapeHTML(booking.fromDate || 'N/A')} - ${escapeHTML(booking.toDate || 'N/A')}</td>
+            <td>${Number(booking.nights) || 0}</td>
+            <td>${Number(booking.travelers) || 0}</td>
+            <td class="amount">${formatINR(revenue)}</td>
+            <td class="amount">${formatINR(cost)}</td>
+            <td><button class="btn-delete" data-id="${escapeHTML(booking.id)}">Delete</button></td>
+          `;
+          bookingsTableBody.appendChild(row);
+        });
+
+        totalTravelersEl.textContent = totalTravelers.toLocaleString('en-IN');
+        totalRevenueEl.textContent = formatINR(totalRevenue);
+        totalProfitEl.textContent = formatINR(totalProfit);
+        grandTotalEl.textContent = filteredBookings.length.toLocaleString('en-IN');
+        attachDeleteHandlers();
+      } catch (error) {
+        console.error('Dashboard loading error:', error);
+        bookingsTableBody.innerHTML = '<tr><td colspan="9" class="text-center py-4">Unable to load bookings. Check that the Spring Boot backend is running.</td></tr>';
+        totalTravelersEl.textContent = '0';
+        totalRevenueEl.textContent = formatINR(0);
+        totalProfitEl.textContent = formatINR(0);
+        grandTotalEl.textContent = '0';
       }
-
-      filteredBookings.forEach((t, index) => {
-        totalTravelers += t.travelers;
-        totalRevenue += t.revenue;
-        
-        const boostedRevenue = t.revenue; 
-        const boostedCost = t.cost;     
-        const profit = boostedRevenue - boostedCost; 
-
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td>${index + 1}</td>
-          <td>${t.name || 'N/A'}</td>
-          <td>${t.destination || 'N/A'}</td>
-          <td>${t.fromDate || 'N/A'} - ${t.toDate || 'N/A'}</td>
-          <td>${t.nights || 0}</td>
-          <td>${t.travelers || 0}</td>
-          <td class="amount">${formatINR(boostedRevenue)}</td>
-          <td class="amount">${formatINR(boostedCost)}</td>
-          <td><button class="btn-delete" data-id="${t.id}">Delete</button></td>
-        `;
-        bookingsTableBody.appendChild(row);
-      });
-
-      const totalProfit = totalRevenue * 0.2; 
-      
-      totalTravelersEl.textContent = totalTravelers.toLocaleString();
-      totalRevenueEl.textContent = formatINR(totalRevenue);
-      totalProfitEl.textContent = formatINR(totalProfit);
-      grandTotalEl.textContent = grandTotal.toLocaleString();
-
-      attachDeleteHandlers();
     }
 
-    function attachDeleteHandlers() {
-      const deleteButtons = document.querySelectorAll(".btn-delete");
-      deleteButtons.forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-id");
-          if (!id) return;
+    async function attachDeleteHandlers() {
+      document.querySelectorAll('.btn-delete').forEach(button => {
+        button.addEventListener('click', async () => {
+          const id = button.getAttribute('data-id');
+          if (!id || !confirm('Are you sure you want to delete this booking from the database?')) return;
 
-          if (!confirm("Are you sure you want to delete this booking?")) return;
-
-          const current = loadBookingsFromLocalStorage();
-          const updated = current.filter(b => b.id !== id);
-          saveBookingsToLocalStorage(updated);
-          populateFilters();
-          renderTable();
+          button.disabled = true;
+          try {
+            const response = await fetch(`/api/bookings/${encodeURIComponent(id)}`, { method: 'DELETE' });
+            if (!response.ok) throw new Error('Delete request failed.');
+            alert('Booking deleted successfully.');
+            await renderTable();
+          } catch (error) {
+            console.error('Booking deletion error:', error);
+            alert('Unable to delete this booking. Please check the backend.');
+            button.disabled = false;
+          }
         });
       });
     }
 
-    filterDestination.addEventListener("change", renderTable);
-    filterYear.addEventListener("change", renderTable);
+    filterDestination.addEventListener('change', renderTable);
+    filterYear.addEventListener('change', renderTable);
 
-    resetAllBtn.addEventListener("click", () => {
-      if (!confirm("This will clear all saved bookings from localStorage. Continue?")) return;
-      localStorage.removeItem("bookings");
-      alert("All booking data cleared. Reloading dashboard.");
-      showPage('admin-dashboard-section', document.querySelector('[onclick*="admin-login-section"]'));
+    resetAllBtn.addEventListener('click', async () => {
+      if (!confirm('This will permanently delete ALL bookings from MySQL. Continue?')) return;
+
+      try {
+        const bookings = await loadBookingsFromDatabase();
+        const responses = await Promise.all(bookings.map(booking =>
+          fetch(`/api/bookings/${encodeURIComponent(booking.id)}`, { method: 'DELETE' })
+        ));
+        if (responses.some(response => !response.ok)) {
+          throw new Error('One or more bookings could not be deleted.');
+        }
+        localStorage.removeItem('bookings');
+        alert('All bookings deleted successfully.');
+        await renderTable();
+      } catch (error) {
+        console.error('Clear bookings error:', error);
+        alert('Unable to clear all bookings. Please check the backend.');
+      }
     });
 
-    refreshBtn.addEventListener("click", () => {
-      populateFilters();
-      renderTable();
-      alert("Data Refreshed!");
+    refreshBtn.addEventListener('click', async () => {
+      await renderTable();
+      alert('Dashboard refreshed!');
     });
 
-    populateFilters();
-    renderTable(); 
+    // Initial dashboard data load.
+    renderTable();
 
     // =================================
     // INITIALIZATION
