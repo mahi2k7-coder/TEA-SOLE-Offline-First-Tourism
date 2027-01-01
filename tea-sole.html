@@ -1,13 +1,13 @@
-j<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elegence in Every Mile-Single Page Travel Portal</title>
+  <title>TEA SOLÉ — Beyond the Usual | Offline-First Travel Companion</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <link rel="stylesheet" href="eleg.css">
+  <link rel="stylesheet" href="tea-sole.css">
   <style>
    
    
@@ -32,16 +32,24 @@ j<!DOCTYPE html>
       <h2 id="successText" class="success-text">PAYMENT SUCCESSFUL</h2>
   </div>
 
+  <div class="connectivity-banner" id="connectivityBanner" role="status" aria-live="polite" style="padding:8px 16px;text-align:center;font-size:.85rem;background:#D9E6D3;color:#2F3E3A;">
+    <span id="connectionStatus">Checking connection…</span> · Saved travel information can remain available offline.
+  </div>
+
   <div class="navbar">
-    <div class="nav-left">ELEGENCE Footprints</div>
+    <a href="#" class="brand-logo" onclick="showPage('destination-section', this); return false;" aria-label="TEA SOLÉ home">
+      <img src="assets/tea-sole-logo.png" alt="TEA SOLÉ — Beyond the Usual" class="brand-logo-img">
+    </a>
     <div class="nav-links">
       <a href="#" onclick="showPage('user-login-section', this)">Login</a>
-      <a href="#" onclick="showPage('destination-section', this)" class="active">Destination</a>
+      <a href="#" onclick="showPage('destination-section', this)" class="active">Explore Hills</a>
+      <a href="#" onclick="showPage('offline-explore-section', this)">Offline Explore</a>
+      <a href="#" onclick="showPage('stay-local-section', this)">Stay Local</a>
+      <a href="#" onclick="showPage('trip-planner-section', this)">Plan Trip</a>
+      <a href="#" onclick="showPage('hillguard-section', this)">HillGuard</a>
+      <a href="#" onclick="showPage('eco-tourism-section', this)">Eco Tourism</a>
       <a href="#" onclick="showPage('transport-section', this)">Transport</a>
-      <a href="#" onclick="showPage('hotels-section', this)">Hotels</a>
-      <a href="#" onclick="showPage('booking-section', this)">Booking</a>
-      <a href="#" onclick="showPage('payment-section', this)">Payment</a>
-      <a href="#" onclick="showPage('tourist-details-section', this)">Tourist Details</a>
+      <a href="#" onclick="showPage('hotels-section', this)">Booking & Stays</a>
       <a href="#" onclick="showPage('about-section', this)">About</a>
       <a href="#" onclick="showPage('admin-login-section', this)">Admin</a>
 
@@ -72,7 +80,7 @@ j<!DOCTYPE html>
         </div>
 
         <div id="lampLoginForm">
-          <h2>Welcome Back</h2>
+          <h2>Welcome to TEA SOLÉ</h2>
           <div id="userLoginError" class="error-box"></div>
           <form id="userLoginForm">
             <input type="email" id="userEmail" placeholder="user@example.com" required />
@@ -80,7 +88,7 @@ j<!DOCTYPE html>
             <button type="submit">Login</button>
           </form>
           <p style="text-align: center; margin-top: 15px; font-size: 0.8rem; color: #888;">
-            <span style="font-weight: bold; color: #ccc;">Demo Credentials:</span> user@example.com / password
+            <span style="font-weight: bold; color: #ccc;">Demo access:</span> user@example.com / password
           </p>
         </div>
 
@@ -89,18 +97,18 @@ j<!DOCTYPE html>
 
     <section id="destination-section" class="active">
       <div class="container">
-        <h2 class="text-2xl font-bold mb-4">Plan Your Journey</h2>
+        <p class="eyebrow">BEYOND THE USUAL</p>
+        <h1 class="text-2xl font-bold mb-4">Escape the ordinary. Discover the hills.</h1>
+        <p>Explore the quiet beauty of hill stations, plan your journey and save essential information before you travel. Your saved travel guide stays accessible when connectivity is limited.</p>
         <div class="form-group">
-          <label for="destinationSelect">Select Destination</label>
+          <label for="destinationSelect">Choose your hill-station destination</label>
           <select id="destinationSelect">
             <option value="">Choose a destination</option>
-            <option value="Goa, India">Goa, India</option>
-            <option value="Bali, Indonesia">Bali, Indonesia</option>
-            <option value="Paris, France">Paris, France</option>
-            <option value="London, UK">London, UK</option>
-            <option value="Rome, Italy">Rome, Italy</option>
-            <option value="Dubai, UAE">Dubai, UAE</option>
-            <option value="New York, USA">New York, USA</option>
+            <option value="Ooty, Tamil Nadu">Ooty, Tamil Nadu</option>
+            <option value="Coonoor, Tamil Nadu">Coonoor, Tamil Nadu</option>
+            <option value="Kotagiri, Tamil Nadu">Kotagiri, Tamil Nadu</option>
+            <option value="Gudalur, Tamil Nadu">Gudalur, Tamil Nadu</option>
+            <option value="Kodaikanal, Tamil Nadu">Kodaikanal, Tamil Nadu</option>
           </select>
         </div>
         <div class="date-group" style="display: flex; gap: 1rem;">
@@ -115,7 +123,8 @@ j<!DOCTYPE html>
         </div>
         <button id="nextToTransport" class="btn-primary" disabled>Next: Choose Transport</button>
 
-        <h3 style="margin-top: 2rem;" class="text-xl font-bold">Popular Destinations</h3>
+        <h3 style="margin-top: 2rem;" class="text-xl font-bold">Find your next hill escape</h3>
+        <p>Choose a destination and prepare a travel pack before entering low-network areas.</p>
         <div class="destination-grid">
           </div>
       </div>
@@ -123,7 +132,7 @@ j<!DOCTYPE html>
 
     <section id="transport-section">
       <div class="container">
-        <h2 class="text-2xl font-bold mb-4">Choose Your Transport</h2>
+        <h2 class="text-2xl font-bold mb-4">Choose how you want to travel</h2>
         <div class="form-group">
           <label for="typeSelect">Select Transport Type</label>
           <select id="typeSelect">
@@ -153,7 +162,7 @@ j<!DOCTYPE html>
 
     <section id="hotels-section">
       <div class="container">
-        <h2 class="text-2xl font-bold mb-4">Select Your Hotel in <span id="selectedDestination" style="color: var(--neon-green);">...</span></h2>
+        <h2 class="text-2xl font-bold mb-4">Explore stays in <span id="selectedDestination" style="color: var(--neon-green);">...</span></h2>
         <div class="hotel-grid" id="hotelGrid">
           </div>
         <button id="nextToBooking" class="btn-primary" disabled style="margin-top: 2rem;">Next: Traveler Details</button>
@@ -162,7 +171,7 @@ j<!DOCTYPE html>
 
     <section id="booking-section">
       <div class="container">
-        <h2 class="text-2xl font-bold mb-4">Complete Your Booking</h2>
+        <h2 class="text-2xl font-bold mb-4">Your journey details</h2>
 
         <div class="payment-info" style="background: rgba(137, 233, 0, 0.05); border: 1px solid #333; margin-bottom: 2rem; border-left: 5px solid var(--neon-green); padding: 1.5rem; border-radius: 12px;">
             <h3 class="text-lg font-bold mb-2">Booking Summary</h3>
@@ -193,13 +202,13 @@ j<!DOCTYPE html>
           <label for="numTravelers">Number of Travelers</label>
           <input type="number" id="numTravelers" min="1" value="1" required />
         </div>
-        <button id="nextToPayment" class="btn-primary">Proceed to Payment</button>
+        <button id="nextToPayment" class="btn-primary">Continue to payment demo</button>
       </div>
     </section>
 
     <section id="payment-section">
       <div class="payment-container" id="paymentContainerCard">
-        <h2 class="text-3xl font-extrabold text-center mb-6" style="text-shadow: 0 0 10px rgba(137,233,0,0.3);">Secure Checkout</h2>
+        <h2 class="text-3xl font-extrabold text-center mb-6" style="text-shadow: 0 0 10px rgba(137,233,0,0.3);">Travel Cost Summary</h2>
         
         <div class="payment-info">
           <p class="mb-2"><strong>Total Travelers:</strong> <span id="numTravelersBox" class="font-bold text-lg" style="color: var(--neon-green);"></span></p>
@@ -275,9 +284,9 @@ j<!DOCTYPE html>
         
         <div class="ticket-left">
           <div class="ticket-header">
-            <h2>ELEGENCE BOARDING PASS</h2>
+            <h2>TEA SOLÉ TRAVEL PASS</h2>
             <div style="text-align: right;">
-                <span style="font-weight: 900; font-size: 1.1rem; color: white;">GLOBAL FOOTPRINTS</span>
+                <span style="font-weight: 900; font-size: 1.1rem; color: white;">BEYOND THE USUAL</span>
                 <p style="font-size: 0.75rem; color: #888; font-weight: bold; letter-spacing: 1px;">ELITE CLASS</p>
             </div>
           </div>
@@ -338,7 +347,7 @@ j<!DOCTYPE html>
             <rect x="132" y="0" width="8" height="70"/>
           </svg>
           
-          <span style="background: rgba(137, 233, 0, 0.1); border: 1px solid var(--neon-green); color: var(--neon-green); padding: 6px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">PAID IN FULL</span>
+          <span style="background: rgba(137, 233, 0, 0.1); border: 1px solid var(--neon-green); color: var(--neon-green); padding: 6px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px;">DEMO CONFIRMATION</span>
           
           <button class="btn-print" onclick="window.print()">
             Print Ticket
@@ -348,35 +357,125 @@ j<!DOCTYPE html>
       </div>
     </section>
 
+
+    <!-- OFFLINE EXPLORE: saved travel pack prototype -->
+    <section id="offline-explore-section">
+      <div class="container">
+        <p class="eyebrow">YOUR TRAVEL GUIDE, ANYWHERE</p>
+        <h2 class="text-2xl font-bold mb-4">Offline Explore</h2>
+        <p>Prepare before you leave. Save a destination pack containing essential travel notes, selected contacts and your itinerary on this device.</p>
+        <div class="form-group">
+          <label for="offlineDestination">Choose a destination travel pack</label>
+          <select id="offlineDestination">
+            <option value="Ooty, Tamil Nadu">Ooty, Tamil Nadu</option>
+            <option value="Coonoor, Tamil Nadu">Coonoor, Tamil Nadu</option>
+            <option value="Kotagiri, Tamil Nadu">Kotagiri, Tamil Nadu</option>
+            <option value="Gudalur, Tamil Nadu">Gudalur, Tamil Nadu</option>
+            <option value="Kodaikanal, Tamil Nadu">Kodaikanal, Tamil Nadu</option>
+          </select>
+        </div>
+        <button type="button" class="btn-primary" id="downloadTravelPackBtn">Save Travel Pack on This Device</button>
+        <p id="travelPackStatus" role="status" aria-live="polite" style="margin-top:1rem;"></p>
+        <div class="payment-info" style="margin-top:1.5rem;">
+          <h3 class="text-lg font-bold mb-2">What your saved pack contains</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li>Destination overview and selected travel notes</li>
+            <li>Emergency contact directory placeholders to verify before travel</li>
+            <li>Your saved itinerary and accommodation details, when available</li>
+            <li>Last-downloaded information with a visible update time</li>
+          </ul>
+          <p style="margin-top:1rem;font-size:.9rem;">Prototype note: this page saves a basic destination pack in browser storage. It does not yet download verified maps, live advisories or complete destination datasets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAY LOCAL -->
+    <section id="stay-local-section">
+      <div class="container">
+        <p class="eyebrow">LOCAL HOSPITALITY, MEMORABLE STAYS</p>
+        <h2 class="text-2xl font-bold mb-4">Stay Local</h2>
+        <p>Discover a stay that brings you closer to the hills and the communities that make them special.</p>
+        <div class="grid md:grid-cols-3 gap-6" style="margin-top:1.5rem;">
+          <article class="payment-info"><h3 class="text-lg font-bold">Homestays</h3><p>Experience local hospitality, regional food and community-led experiences.</p></article>
+          <article class="payment-info"><h3 class="text-lg font-bold">Budget Stays</h3><p>Find practical accommodation options for relaxed and affordable journeys.</p></article>
+          <article class="payment-info"><h3 class="text-lg font-bold">Eco Retreats</h3><p>Explore nature-conscious stays that encourage responsible tourism.</p></article>
+        </div>
+        <p style="margin-top:1rem;">Use the existing <strong>Booking &amp; Stays</strong> section to explore the current demonstration hotel-selection flow. Listings are demo content until verified accommodation data is connected.</p>
+        <button class="btn-primary" type="button" onclick="showPage('hotels-section', this)">Explore available demo stays</button>
+      </div>
+    </section>
+
+    <!-- SMART TRIP PLANNER -->
+    <section id="trip-planner-section">
+      <div class="container">
+        <p class="eyebrow">PLAN AHEAD. TRAVEL WITH CONFIDENCE.</p>
+        <h2 class="text-2xl font-bold mb-4">Smart Trip Planner</h2>
+        <p>Build your journey around the destination, dates, transport and stay. Save the details you need before entering areas with limited connectivity.</p>
+        <div class="payment-info" style="margin-top:1.5rem;">
+          <h3 class="text-lg font-bold mb-2">Plan your journey in three steps</h3>
+          <ol class="list-decimal list-inside space-y-2"><li>Select a hill-station destination and travel dates.</li><li>Choose transport and review accommodation options.</li><li>Keep your trip summary available for offline reference.</li></ol>
+          <button type="button" class="btn-primary" style="margin-top:1rem;" onclick="showPage('destination-section', this)">Start planning</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HILLGUARD SAFETY -->
+    <section id="hillguard-section">
+      <div class="container">
+        <p class="eyebrow">PREPAREDNESS FOR THE HILLS</p>
+        <h2 class="text-2xl font-bold mb-4">HillGuard — Safety &amp; Assistance</h2>
+        <p>Keep important safety information close at hand. Save verified emergency contacts before travelling and check official advisories before setting out.</p>
+        <div class="grid md:grid-cols-2 gap-6" style="margin-top:1.5rem;">
+          <article class="payment-info"><h3 class="text-lg font-bold">Before You Travel</h3><ul class="list-disc list-inside space-y-2"><li>Save local emergency and healthcare contacts.</li><li>Share your itinerary with a trusted person.</li><li>Check weather, road and official travel advisories.</li><li>Carry essential medicines and a charged phone.</li></ul></article>
+          <article class="payment-info"><h3 class="text-lg font-bold">When Connectivity Is Limited</h3><ul class="list-disc list-inside space-y-2"><li>Use saved contact details and downloaded guidance.</li><li>Refer to your last-known saved location where available.</li><li>Move to a safe area and seek local assistance.</li><li>Use available cellular emergency services where supported.</li></ul></article>
+        </div>
+        <div class="payment-info" style="margin-top:1.5rem;border-left:5px solid #C62828;"><strong>Emergency notice:</strong> This prototype does not send SOS messages or contact emergency services. Offline storage cannot transmit a request without a working communication channel. Always use official local emergency services.</div>
+      </div>
+    </section>
+
+    <!-- ECO TOURISM -->
+    <section id="eco-tourism-section">
+      <div class="container">
+        <p class="eyebrow">LEAVE ONLY FOOTPRINTS</p>
+        <h2 class="text-2xl font-bold mb-4">Eco Tourism</h2>
+        <p>Explore thoughtfully, respect local communities and help protect the landscapes that make hill stations special.</p>
+        <div class="grid md:grid-cols-3 gap-6" style="margin-top:1.5rem;">
+          <article class="payment-info"><h3 class="text-lg font-bold">Respect Nature</h3><p>Stay on permitted paths, avoid littering and follow forest and wildlife guidance.</p></article>
+          <article class="payment-info"><h3 class="text-lg font-bold">Support Local</h3><p>Choose local guides, locally owned stays, food and community experiences.</p></article>
+          <article class="payment-info"><h3 class="text-lg font-bold">Travel Responsibly</h3><p>Follow official e-pass rules, site restrictions and visitor instructions.</p></article>
+        </div>
+        <p style="margin-top:1rem;">TEA SOLÉ provides travel information and does not replace official permits, e-pass systems or government advisories.</p>
+      </div>
+    </section>
+
     <section id="about-section">
       <div class="container max-w-4xl bg-white/90 backdrop-blur-md">
         <header class="text-center mb-10">
-          <h1 class="text-3xl font-bold text-gray-800">About ELEGENCE Footprints</h1>
-          <p class="text-gray-600 mt-2">Your Trusted Partner in Global Travel</p>
+          <h1 class="text-3xl font-bold text-gray-800">About TEA SOLÉ</h1>
+          <p class="text-gray-600 mt-2">A travel companion for connected and offline journeys</p>
         </header>
 
         <div class="grid md:grid-cols-2 gap-10">
           <div>
             <h2 class="text-xl font-semibold text-gray-800 mb-4">Our Vision</h2>
             <p class="text-gray-700 leading-relaxed">
-              ELEGENCE Footprints was founded on the belief that travel should be accessible, seamless, and memorable.
-              We strive to empower travelers to explore the world with confidence by providing a one-stop platform for all their booking needs.
+              TEA SOLÉ is built around a simple belief: poor connectivity should not prevent people from exploring beautiful destinations.
+              We bring destination discovery, local stays, trip planning and essential travel information together, with offline access to information saved before a journey.
             </p>
             <p class="text-gray-700 leading-relaxed mt-4 italic">
-              "Travel is the only thing you buy that makes you richer. Let ELEGENCE Footprints
-              be your companion on this enriching journey."
+              “Discover the quiet beauty of the hills. Stay prepared, travel responsibly and make every journey your own.”
             </p>
           </div>
 
           <div>
             <h2 class="text-xl font-semibold text-gray-800 mb-4">Our Services</h2>
             <ul class="list-disc list-inside space-y-2 text-gray-700">
-              <li>Comprehensive destination coverage across 40+ popular locations worldwide</li>
-              <li>Multiple transport options including flights, trains, buses, and car rentals</li>
-              <li>Handpicked hotels ranging from budget-friendly to luxury accommodations</li>
-              <li>Secure payment processing with UPI and card payment options</li>
-              <li>24/7 customer support for all your travel needs</li>
-              <li>Easy booking management and instant confirmation</li>
+              <li>Hill-station discovery and destination travel guides</li>
+              <li>Saved travel information for low-network and offline access</li>
+              <li>Accommodation discovery and trip planning</li>
+              <li>Travel safety information and preparedness guidance</li>
+              <li>Responsible tourism and local experiences</li>
+              <li>Travel booking interface and digital trip summary</li>
             </ul>
           </div>
         </div>
@@ -388,7 +487,7 @@ j<!DOCTYPE html>
               Email:
               <a href="mailto:agoda@SKCET" style="color: var(--neon-green); text-decoration: underline;">agoda@SKCET</a>
             </p>
-            <p class="text-gray-700 mt-1">Customer Support: Available 24/7</p>
+            <p class="text-gray-700 mt-1">TEA SOLÉ — Beyond the Usual.</p>
           </div>
         </div>
       </div>
@@ -398,7 +497,7 @@ j<!DOCTYPE html>
       <div class="login-container" style="background: var(--dark-base);">
         <div class="login-header text-center mb-6">
           <h1 class="text-2xl font-bold" style="color: white;">Admin Login</h1>
-          <p class="text-gray-500">ELEVEN Footprints Management Console</p>
+          <p class="text-gray-500">TEA SOLÉ Travel Management Console</p>
         </div>
         <div id="error" class="error-box"></div>
         <form id="adminLoginForm">
@@ -710,13 +809,11 @@ j<!DOCTYPE html>
     const destinationGrid = document.querySelector(".destination-grid");
 
     const destinations = [
-        { name: "Goa, India", image: "https://dialtrip.com/wp-content/uploads/2022/04/A-Beautiful-Beach-in-Goa-1024x683-1.jpg", cost: 12000 },
-        { name: "Bali, Indonesia", image: "https://static.thehoneycombers.com/wp-content/uploads/sites/4/2019/08/Ulun-Danu-Beratan-in-Bedugul-Bali-Indonesia-.jpg", cost: 25000 },
-        { name: "Paris, France", image: "https://tse3.mm.bing.net/th/id/OIP.gs0_A6eMe8C3WuNBQ1c4IQHaFC?rs=1&pid=ImgDetMain&o=7&rm=3", cost: 35000 },
-        { name: "London, UK", image: "https://tse2.mm.bing.net/th/id/OIP.j9MqsnpztuYlwnfGT60ifQHaE7?w=5615&h=3743&rs=1&pid=ImgDetMain&o=7&rm=3", cost: 30000 },
-        { name: "Rome, Italy", image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800", cost: 28000 },
-        { name: "Dubai, UAE", image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800", cost: 35000 },
-        { name: "New York, USA", image: "https://thegbm.com/wp-content/uploads/2023/06/new-york-city-was-home-to-the-most-billionaires-in-2022-heres-the-full-list-of-global-cities.jpg", cost: 40000 },
+        { name: "Ooty, Tamil Nadu", image: "https://images.unsplash.com/photo-1593693411515-c20261bcad6e?w=900", cost: 4500 },
+        { name: "Coonoor, Tamil Nadu", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900", cost: 3800 },
+        { name: "Kotagiri, Tamil Nadu", image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900", cost: 3500 },
+        { name: "Gudalur, Tamil Nadu", image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900", cost: 3200 },
+        { name: "Kodaikanal, Tamil Nadu", image: "https://images.unsplash.com/photo-1511497584788-876760111969?w=900", cost: 4800 }
     ];
 
     function renderDestinationCards() {
@@ -1378,6 +1475,53 @@ j<!DOCTYPE html>
         showPage('user-login-section', document.querySelector('[onclick*="user-login-section"]'));
     });
 
+  </script>
+
+
+  <script>
+    // TEA SOLÉ connectivity indicator and basic local travel-pack prototype.
+    (function () {
+      const status = document.getElementById('connectionStatus');
+      const banner = document.getElementById('connectivityBanner');
+      function updateConnectionStatus() {
+        const online = navigator.onLine;
+        if (status) status.textContent = online ? 'You are online' : 'You are offline — saved information remains available';
+        if (banner) {
+          banner.style.background = online ? '#D9E6D3' : '#F7C66C';
+          banner.style.color = '#2F3E3A';
+        }
+      }
+      window.addEventListener('online', updateConnectionStatus);
+      window.addEventListener('offline', updateConnectionStatus);
+      updateConnectionStatus();
+
+      const downloadButton = document.getElementById('downloadTravelPackBtn');
+      const destinationPicker = document.getElementById('offlineDestination');
+      const packStatus = document.getElementById('travelPackStatus');
+      if (downloadButton && destinationPicker && packStatus) {
+        downloadButton.addEventListener('click', function () {
+          const destination = destinationPicker.value;
+          const pack = {
+            destination,
+            title: destination + ' Travel Pack',
+            savedAt: new Date().toISOString(),
+            notes: [
+              'Review official weather and road advisories before travelling.',
+              'Save verified local emergency contacts before departure.',
+              'Keep accommodation address and itinerary available offline.',
+              'Follow local tourism, forest and wildlife instructions.'
+            ],
+            disclaimer: 'Prototype travel pack. Verify all emergency and travel information with official sources.'
+          };
+          try {
+            localStorage.setItem('teaSoleTravelPack:' + destination, JSON.stringify(pack));
+            packStatus.textContent = 'Saved ' + destination + ' travel pack on this device at ' + new Date().toLocaleString() + '. It is available in this browser on this device.';
+          } catch (error) {
+            packStatus.textContent = 'Unable to save the travel pack. Check available browser storage.';
+          }
+        });
+      }
+    })();
   </script>
 
 </body>

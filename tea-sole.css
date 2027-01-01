@@ -1118,3 +1118,411 @@
       .ticket-right { padding: 1.5rem; }
       .ticket-grid { grid-template-columns: 1fr; }
     }
+
+
+/* =====================================================
+   TEA SOLE â€” BRAND LOGO + RESPONSIVE NAVIGATION
+   Misty Forest visual refinement
+===================================================== */
+:root {
+  --cream: #F6F0E6;
+  --sage: #D9E6D3;
+  --muted-green: #A8BDA3;
+  --forest: #2F513B;
+  --charcoal: #2F3E3A;
+  --terracotta: #D96C4A;
+  --amber: #F7C66C;
+  --white: #FFFFFF;
+}
+
+body { background: var(--cream); color: var(--charcoal); }
+.navbar {
+  display:flex; align-items:center; justify-content:space-between; gap:22px;
+  padding:14px 22px; border-radius:28px; background:rgba(47,81,59,.96);
+  border:1px solid rgba(217,230,211,.28); box-shadow:0 12px 32px rgba(25,45,32,.18);
+  width:100%; max-width:1400px;
+}
+.brand-logo {
+  display:flex; align-items:center; justify-content:center; flex:0 0 112px;
+  width:112px; height:112px; overflow:hidden; text-decoration:none;
+  border-radius:18px; transition:transform .25s ease, filter .25s ease;
+}
+.brand-logo:hover { transform:translateY(-2px) scale(1.03); filter:drop-shadow(0 5px 10px rgba(247,198,108,.22)); }
+.brand-logo-img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+.nav-links { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; min-width:0; }
+.nav-links a { color:var(--cream); font-weight:600; padding:10px 14px; border-radius:999px; transition:background .2s ease,color .2s ease; }
+.nav-links a:hover { background:rgba(217,230,211,.16); color:var(--amber); }
+.nav-links a.active { background:var(--amber); color:var(--charcoal); box-shadow:none; }
+.profile-btn { border-color:var(--muted-green); color:var(--cream); }
+.profile-btn:hover { background:var(--sage); color:var(--forest); box-shadow:none; }
+.connectivity-banner { border-radius:0 0 14px 14px; }
+button, .btn-login, .btn-payment { transition:transform .2s ease, box-shadow .2s ease; }
+button:hover, .btn-login:hover, .btn-payment:hover { transform:translateY(-1px); }
+
+@media (max-width: 900px) {
+  .navbar { align-items:flex-start; border-radius:22px; padding:12px 16px; }
+  .brand-logo { flex-basis:82px; width:82px; height:82px; }
+  .nav-links { justify-content:flex-start; gap:5px; }
+  .nav-links a { font-size:.84rem; padding:8px 10px; }
+}
+@media (max-width: 600px) {
+  body { padding:.5rem; }
+  .navbar { flex-direction:column; align-items:center; gap:10px; }
+  .brand-logo { flex-basis:76px; width:76px; height:76px; }
+  .nav-links { width:100%; justify-content:center; }
+  .nav-links a { font-size:.78rem; }
+}
+
+/* =========================================================
+   TEA SOLÃ‰ â€” CLASSIC TEA-ROOM THEME (NO NEON / NO GLOW)
+   Final overrides: warm, natural, understated and readable.
+========================================================= */
+:root {
+  --on: 0;
+  --neon-green: #2F513B; /* legacy variable mapped to forest green */
+  --dark-base: #2F3E3A;
+  --dark-mid: #35463E;
+  --dark-light: #E8E1D5;
+  --cream: #F6F0E6;
+  --sage: #D9E6D3;
+  --muted-green: #A8BDA3;
+  --forest: #2F513B;
+  --charcoal: #2F3E3A;
+  --terracotta: #D96C4A;
+  --amber: #F7C66C;
+  --white: #FFFFFF;
+}
+
+html, body {
+  background: var(--cream) !important;
+  color: var(--charcoal);
+}
+body { padding: 1rem; }
+.bg-animation { display: none; }
+.bg-overlay {
+  background: linear-gradient(180deg, rgba(246,240,230,.96), rgba(246,240,230,.99)) !important;
+}
+
+/* Main navigation */
+.navbar {
+  background: var(--forest) !important;
+  color: var(--cream) !important;
+  border: 1px solid rgba(246,240,230,.22) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 5px 18px rgba(47,62,58,.12) !important;
+  backdrop-filter: none !important;
+}
+.brand-logo { filter: none !important; }
+.brand-logo:hover { transform: none !important; filter: none !important; }
+.nav-links a { color: var(--cream) !important; box-shadow: none !important; }
+.nav-links a:hover {
+  background: rgba(217,230,211,.16) !important;
+  color: var(--amber) !important;
+  box-shadow: none !important;
+}
+.nav-links a.active {
+  background: var(--amber) !important;
+  color: var(--charcoal) !important;
+  box-shadow: none !important;
+}
+.profile-btn {
+  color: var(--cream) !important;
+  border: 1px solid var(--muted-green) !important;
+  box-shadow: none !important;
+}
+.profile-btn:hover { background: var(--sage) !important; color: var(--forest) !important; }
+.profile-menu {
+  background: var(--cream) !important;
+  color: var(--charcoal) !important;
+  border: 1px solid #D8D0C3 !important;
+  box-shadow: 0 8px 22px rgba(47,62,58,.13) !important;
+}
+.profile-name { color: var(--forest) !important; }
+.profile-email { color: #68756B !important; border-color: #D8D0C3 !important; }
+
+/* Warm, quiet login / lamp panel */
+.lamp-room {
+  background: linear-gradient(145deg, #E8E1D5, #D9E6D3) !important;
+  border: 1px solid #C8D2C2 !important;
+  box-shadow: 0 12px 28px rgba(47,62,58,.12) !important;
+}
+.wire { background: #8B8A79 !important; }
+.bulb {
+  background: #7A776B !important;
+  box-shadow: none !important;
+}
+.lamp-room[data-on="true"] .bulb {
+  background: var(--amber) !important;
+  box-shadow: none !important;
+}
+.switch-label, .lamp-room[data-on="true"] .switch-label { color: var(--forest) !important; }
+#lampLoginForm {
+  background: rgba(246,240,230,.96) !important;
+  color: var(--charcoal) !important;
+  border: 1px solid #D8D0C3 !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 5px 18px rgba(47,62,58,.08) !important;
+}
+#lampLoginForm h2 { color: var(--forest) !important; }
+#lampLoginForm input {
+  background: #FFFFFF !important;
+  color: var(--charcoal) !important;
+  border: 1px solid #C9D1C5 !important;
+  box-shadow: none !important;
+}
+#lampLoginForm input:focus { border-color: var(--forest) !important; box-shadow: 0 0 0 2px rgba(47,81,59,.10) !important; }
+#lampLoginForm button {
+  background: var(--forest) !important;
+  color: var(--white) !important;
+  box-shadow: none !important;
+}
+
+/* Cards, forms and content surfaces */
+.container, .payment-container, .login-container, .admin-container,
+.stat-card, .admin-info-card, .payment-info, .hotel-card,
+.destination-card, .ticket-wrapper {
+  box-shadow: 0 5px 18px rgba(47,62,58,.08) !important;
+}
+input, select, textarea {
+  border-color: #C9D1C5 !important;
+  box-shadow: none !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--forest) !important;
+  box-shadow: 0 0 0 2px rgba(47,81,59,.10) !important;
+}
+button, .btn-login, .btn-payment, .btn-print {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+button:hover, .btn-login:hover, .btn-payment:hover, .btn-print:hover {
+  box-shadow: none !important;
+  filter: brightness(.97);
+}
+.btn-print {
+  border-color: var(--forest) !important;
+  color: var(--forest) !important;
+}
+.btn-print:hover { background: var(--forest) !important; color: var(--white) !important; }
+
+/* Replace legacy neon accents throughout the existing booking UI */
+.ticket-wrapper, .ticket-left, .ticket-right { background: var(--charcoal) !important; }
+.ticket-header { border-color: var(--muted-green) !important; }
+.ticket-header h2, .ticket-value, .ticket-right h3 { text-shadow: none !important; }
+.ticket-header h2, .ticket-right h3 { color: var(--amber) !important; }
+.ticket-value { color: var(--cream) !important; }
+.ticket-label { color: #C4C9C0 !important; }
+
+/* Connectivity and theme controls */
+.connectivity-banner {
+  background: var(--sage) !important;
+  color: var(--charcoal) !important;
+  border: 1px solid #C6D4C1;
+}
+.theme-toggle-btn {
+  background: var(--forest) !important;
+  color: var(--amber) !important;
+  border: 1px solid var(--muted-green) !important;
+  box-shadow: 0 3px 10px rgba(47,62,58,.12) !important;
+}
+
+/* Remove all remaining neon-style text and decorative glows */
+*, *::before, *::after {
+  text-shadow: none !important;
+}
+.success-overlay, .success-check-wrap { box-shadow: none !important; }
+
+@media (max-width: 900px) {
+  .navbar { border-radius: 20px !important; }
+}
+@media (max-width: 600px) {
+  body { padding: .5rem; }
+  .navbar { flex-direction: column; align-items: center; gap: 10px; }
+  .brand-logo { width: 76px; height: 76px; flex-basis: 76px; }
+  .nav-links { width: 100%; justify-content: center; }
+}
+
+/* =====================================================
+   TEA SOLE â€” DARK TEA-BROWN MODE
+   Warm tea-shop palette; no neon or fluorescent accents.
+   Light/day mode remains unchanged.
+===================================================== */
+body.dark-mode {
+  --cream: #F1E4D0;
+  --sage: #6B5542;
+  --muted-green: #9A8063;
+  --forest: #6B3F2A;
+  --charcoal: #241913;
+  --terracotta: #B96F4B;
+  --amber: #D9AD72;
+  --white: #FFF9F0;
+  --dark-base: #2B1D16;
+  --dark-mid: #38251B;
+  --dark-light: #493024;
+  background: #1E1511 !important;
+  color: var(--cream) !important;
+}
+
+body.dark-mode .bg-overlay {
+  background: linear-gradient(180deg, rgba(30,21,17,.58), rgba(30,21,17,.88)) !important;
+}
+body.dark-mode .navbar {
+  background: rgba(43,29,22,.96) !important;
+  color: var(--cream) !important;
+  border: 1px solid #624532 !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.22) !important;
+}
+body.dark-mode .nav-left,
+body.dark-mode .nav-links a,
+body.dark-mode .profile-btn {
+  color: var(--cream) !important;
+}
+body.dark-mode .nav-links a:hover,
+body.dark-mode .nav-links a.active {
+  background: #D9AD72 !important;
+  color: #2B1D16 !important;
+  box-shadow: none !important;
+}
+body.dark-mode .profile-btn {
+  border-color: #9A8063 !important;
+  background: transparent !important;
+}
+body.dark-mode .profile-menu {
+  background: #38251B !important;
+  color: var(--cream) !important;
+  border-color: #72513B !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.25) !important;
+}
+body.dark-mode .profile-name { color: #D9AD72 !important; }
+body.dark-mode .profile-email { color: #D2BFA9 !important; border-color: #624532 !important; }
+body.dark-mode .container,
+body.dark-mode .login-container,
+body.dark-mode .admin-container,
+body.dark-mode .payment-container {
+  background: #302119 !important;
+  color: var(--cream) !important;
+  border: 1px solid #624532 !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22) !important;
+}
+body.dark-mode .destination-card,
+body.dark-mode .destination-info,
+body.dark-mode .stat-card,
+body.dark-mode .admin-info-card,
+body.dark-mode .payment-info,
+body.dark-mode .hotel-card,
+body.dark-mode .detail-item {
+  background: #3B281E !important;
+  color: var(--cream) !important;
+  border-color: #654832 !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,.18) !important;
+}
+body.dark-mode .destination-info h3,
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
+body.dark-mode h4, body.dark-mode p,
+body.dark-mode label, body.dark-mode li,
+body.dark-mode .text-gray-800,
+body.dark-mode .text-gray-700,
+body.dark-mode .text-gray-600,
+body.dark-mode .detail-label,
+body.dark-mode .detail-value {
+  color: var(--cream) !important;
+}
+body.dark-mode .destination-info p,
+body.dark-mode .eyebrow,
+body.dark-mode .nav-left,
+body.dark-mode .stat-value,
+body.dark-mode .ticket-value {
+  color: #D9AD72 !important;
+}
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #211711 !important;
+  color: #F1E4D0 !important;
+  border: 1px solid #76543D !important;
+  box-shadow: none !important;
+}
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder { color: #B49A80 !important; }
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus {
+  border-color: #D9AD72 !important;
+  box-shadow: 0 0 0 2px rgba(217,173,114,.15) !important;
+}
+body.dark-mode button,
+body.dark-mode .btn-login,
+body.dark-mode .btn-payment,
+body.dark-mode .btn-print {
+  background: #765039 !important;
+  color: #FFF9F0 !important;
+  border-color: #9A7453 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+body.dark-mode button:hover,
+body.dark-mode .btn-login:hover,
+body.dark-mode .btn-payment:hover,
+body.dark-mode .btn-print:hover {
+  background: #916747 !important;
+  color: #FFF9F0 !important;
+  box-shadow: none !important;
+}
+body.dark-mode .theme-toggle-btn {
+  background: #D9AD72 !important;
+  color: #2B1D16 !important;
+  border: 1px solid #B98D5D !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,.2) !important;
+}
+body.dark-mode .connectivity-banner {
+  background: #493628 !important;
+  color: #F1E4D0 !important;
+  border-color: #76543D !important;
+}
+body.dark-mode .lamp-room {
+  background: linear-gradient(145deg,#3A281E,#211711) !important;
+  border-color: #76543D !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.24) !important;
+}
+body.dark-mode #lampLoginForm {
+  background: rgba(43,29,22,.96) !important;
+  color: #F1E4D0 !important;
+  border-color: #76543D !important;
+}
+body.dark-mode #lampLoginForm h2 { color: #D9AD72 !important; }
+body.dark-mode #lampLoginForm button { background: #8A6042 !important; color: #FFF9F0 !important; }
+body.dark-mode .ticket-wrapper,
+body.dark-mode .ticket-left,
+body.dark-mode .ticket-right {
+  background: #2B1D16 !important;
+  border-color: #76543D !important;
+}
+body.dark-mode .ticket-header h2,
+body.dark-mode .ticket-right h3 { color: #D9AD72 !important; }
+body.dark-mode .ticket-label { color: #C9B49C !important; }
+body.dark-mode .ticket-value { color: #F1E4D0 !important; }
+body.dark-mode table,
+body.dark-mode th,
+body.dark-mode td {
+  color: #F1E4D0 !important;
+  border-color: #624532 !important;
+}
+body.dark-mode tr:nth-child(even) { background: rgba(217,173,114,.06) !important; }
+body.dark-mode .bg-white,
+body.dark-mode .bg-white\/90,
+body.dark-mode .bg-gray-50 {
+  background: #3B281E !important;
+  color: #F1E4D0 !important;
+}
+body.dark-mode .border-gray-200,
+body.dark-mode .border-t,
+body.dark-mode .border-b { border-color: #624532 !important; }
+body.dark-mode .text-gray-500,
+body.dark-mode .text-gray-400 { color: #C9B49C !important; }
+body.dark-mode .success-overlay { background: rgba(30,21,17,.94) !important; }
+body.dark-mode .success-text { color: #D9AD72 !important; }
+
+@media (max-width: 700px) {
+  body.dark-mode .navbar { background: rgba(43,29,22,.98) !important; }
+}
